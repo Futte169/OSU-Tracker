@@ -45,7 +45,11 @@ first run rather than importing the cache's entire history.
 
 The `20261226211146_live_score_ingestion.sql` and
 `20261226212043_replace_seed_snapshot.sql` migrations provide the worker's
-highest-PP upsert and the atomic seed refresh used by GitHub Actions.
+highest-PP upsert and the atomic seed refresh used by GitHub Actions. The
+`20261226231300_score_identity_and_player_name_sync.sql` migration stores the
+osu! score ID as a secondary uniqueness check, rejects duplicate IDs per
+category, and keeps denormalized score names/countries synchronized with player
+metadata.
 
 Scores from the feed do not include player or beatmap metadata. Existing seeded
 player names/countries are preserved; new users/maps display ID-based labels

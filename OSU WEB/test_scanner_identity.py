@@ -1,0 +1,47 @@
+import unittest
+
+from scanner import build_score_record
+
+
+class ScannerIdentityTests(unittest.TestCase):
+    def test_builds_record_with_verified_osu_score_id(self):
+        record = build_score_record(
+            {
+                "id": 7001,
+                "user_id": 42,
+                "pp": 123.45,
+                "beatmap": {"id": 100, "version": "Insane"},
+                "beatmapset": {"id": 200, "title": "Map"},
+            },
+            user_id=42,
+            username="Player",
+            country_code="US",
+        )
+
+        self.assertIsNotNone(record)
+        self.assertEqual(record["osu_score_id"], 7001)
+        self.assertEqual(record["user_id"], 42)
+
+    def test_rejects_score_for_a_different_player(self):
+        record = build_score_record(
+            {"id": 7001, "user_id": 99, "pp": 123.45},
+            user_id=42,
+            username="Player",
+            country_code="US",
+        )
+
+        self.assertIsNone(record)
+
+    def test_rejects_score_without_osu_score_id(self):
+        record = build_score_record(
+            {"user_id": 42, "pp": 123.45},
+            user_id=42,
+            username="Player",
+            country_code="US",
+        )
+
+        self.assertIsNone(record)
+
+
+if __name__ == "__main__":
+    unittest.main()

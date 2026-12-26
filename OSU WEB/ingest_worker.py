@@ -55,6 +55,7 @@ class ScoreIngestor:
     def ingest_scores(self, scores: list[dict[str, Any]]) -> int:
         candidates: dict[tuple[int, int, str], dict[str, Any]] = {}
         missing_players: dict[int, dict[str, Any]] = {}
+        score_identities: dict[int, tuple[int, int]] = {}
 
         for score in scores:
             if not isinstance(score, dict) or not _is_standard_score(score):
@@ -72,6 +73,31 @@ class ScoreIngestor:
             except (TypeError, ValueError):
                 LOGGER.warning("Skipping score with invalid pp or identifiers: %r", score)
                 continue
+
+            raw_score_id = score.get("id")
+            if raw_score_id is None:
+                raw_score_id = score.get("score_id")
+            osu_score_id = None
+            if raw_score_id is not None:
+                try:
+                    osu_score_id = int(raw_score_id)
+                except (TypeError, ValueError):
+                    LOGGER.warning("Skipping score with invalid osu! score ID: %r", score)
+                    continue
+                if osu_score_id <= 0:
+                    LOGGER.warning("Skipping score with invalid osu! score ID: %r", score)
+                    continue
+                identity = (user_id, beatmap_id)
+                previous_identity = score_identities.get(osu_score_id)
+                if previous_identity is not None and previous_identity != identity:
+                    LOGGER.error(
+                        "Skipping duplicate osu! score ID %d with conflicting identity: %s vs %s",
+                        osu_score_id,
+                        previous_identity,
+                        identity,
+                    )
+                    continue
+                score_identities[osu_score_id] = identity
 
             overall_category, specialist_category = classify_score(score)
             categories = set()
@@ -101,6 +127,7 @@ class ScoreIngestor:
             for category in categories:
                 record = {
                     "user_id": user_id,
+                    "osu_score_id": osu_score_id,
                     "username": f"Player {user_id}",
                     "country": "",
                     "beatmap_id": beatmap_id,

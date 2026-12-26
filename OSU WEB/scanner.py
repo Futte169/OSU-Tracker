@@ -134,6 +134,27 @@ def build_score_record(
     if pp_value is None:
         return None
 
+    score_user_id = score.get("user_id")
+    if score_user_id is None:
+        score_user = score.get("user")
+        if isinstance(score_user, dict):
+            score_user_id = score_user.get("id")
+    try:
+        score_user_id = int(score_user_id)
+        osu_score_id = int(score.get("id"))
+    except (TypeError, ValueError):
+        print(f"Skipping score with missing or invalid osu! IDs: {score!r}")
+        return None
+    if score_user_id != user_id:
+        print(
+            f"Skipping score {osu_score_id}: score owner {score_user_id} "
+            f"does not match requested player {user_id}."
+        )
+        return None
+    if osu_score_id <= 0:
+        print(f"Skipping score with invalid osu! score ID: {osu_score_id}")
+        return None
+
     original_mods = get_mod_list(score)
     beatmap = score.get("beatmap") or {}
     beatmapset = score.get("beatmapset") or {}
@@ -143,6 +164,7 @@ def build_score_record(
         "pp": round(float(pp_value), 2),
         "user": username,
         "user_id": user_id,
+        "osu_score_id": osu_score_id,
         "country": country_code,
         "map": f"{beatmapset.get('title', 'Unknown')} [{beatmap.get('version', '?')}]",
         "beatmap_id": beatmap.get("id"),
@@ -367,6 +389,7 @@ def run_scan(
 
     client = OsuClient(client_id, client_secret)
     client.authenticate()
+    score_owners: dict[int, tuple[int, int | None]] = {}
 
     print(
         f"--- Scanner startet | profil={profile} | mode={mode} | sider {start_page}..{end_page} (max={max_pages}) ---"
@@ -405,6 +428,17 @@ def run_scan(
                     record = build_score_record(sc, user_id, username, country_code)
                     if record is None:
                         continue
+                    score_id = record["osu_score_id"]
+                    score_map = record["beatmap_id"]
+                    prior_owner = score_owners.get(score_id)
+                    identity = (user_id, score_map)
+                    if prior_owner is not None and prior_owner != identity:
+                        print(
+                            f"Skipping duplicate osu! score ID {score_id}: "
+                            f"already associated with {prior_owner}, got {identity}."
+                        )
+                        continue
+                    score_owners[score_id] = identity
                     overall_cat, spec_cat = classify_score(sc)
 
                     if "overall" in leaderboards and page <= PROFILE_CONFIGS["overall"]["default_max_pages"]:

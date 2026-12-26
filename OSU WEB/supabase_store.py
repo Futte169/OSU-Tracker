@@ -8,7 +8,7 @@ from typing import Any
 import requests
 
 SCORE_COLUMNS = (
-    "id,user_id,username,country,beatmap_id,beatmapset_id,map_title,"
+    "id,user_id,osu_score_id,username,country,beatmap_id,beatmapset_id,map_title,"
     "category,mods,pp,acc,ended_at,source"
 )
 

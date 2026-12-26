@@ -26,6 +26,7 @@ BATCH_SIZE = 500
 def load_records() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     players: dict[int, dict[str, Any]] = {}
     scores: dict[tuple[int, int, str], dict[str, Any]] = {}
+    score_identities: dict[tuple[int, str], tuple[int, int]] = {}
 
     for filename, source in DATA_FILES:
         path = os.path.join(BASE_DIR, filename)
@@ -60,15 +61,27 @@ def load_records() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                 user_id = int(user_id)
                 beatmap_id = int(beatmap_id)
                 country = entry.get("country") or ""
-                players[user_id] = {
-                    "user_id": user_id,
-                    "username": username,
-                    "country": country,
-                }
+                # The daily overall scan is loaded first; later specialist snapshots may be older.
+                players.setdefault(
+                    user_id,
+                    {
+                        "user_id": user_id,
+                        "username": username,
+                        "country": country,
+                    },
+                )
+                osu_score_id = entry.get("osu_score_id")
+                if osu_score_id is not None:
+                    osu_score_id = int(osu_score_id)
+                    if osu_score_id <= 0:
+                        raise ValueError(
+                            f"{filename} contains invalid osu_score_id {osu_score_id}."
+                        )
                 score = {
                     "user_id": user_id,
                     "username": username,
                     "country": country,
+                    "osu_score_id": osu_score_id,
                     "beatmap_id": beatmap_id,
                     "beatmapset_id": entry.get("beatmapset_id"),
                     "map_title": entry.get("map") or "Unknown",
@@ -79,10 +92,26 @@ def load_records() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                     "ended_at": entry.get("ended_at") or entry.get("date"),
                     "source": source,
                 }
+                if osu_score_id is not None:
+                    score_id_key = (osu_score_id, score["category"])
+                    score_identity = (user_id, beatmap_id)
+                    prior_identity = score_identities.get(score_id_key)
+                    if prior_identity is not None and prior_identity != score_identity:
+                        raise ValueError(
+                            f"{filename} associates osu_score_id {osu_score_id} "
+                            f"and category {score['category']} with conflicting "
+                            f"identities {prior_identity} and {score_identity}."
+                        )
+                    score_identities[score_id_key] = score_identity
                 key = (user_id, beatmap_id, score["category"])
                 previous = scores.get(key)
                 if previous is None or score["pp"] > previous["pp"]:
                     scores[key] = score
+
+    for score in scores.values():
+        player = players[score["user_id"]]
+        score["username"] = player["username"]
+        score["country"] = player["country"]
 
     return list(players.values()), list(scores.values())
 
@@ -125,15 +154,16 @@ def import_from_postgres(database_url: str) -> None:
                 cursor.executemany(
                     """
                     insert into public.scores (
-                        user_id, username, country, beatmap_id, beatmapset_id,
+                        user_id, osu_score_id, username, country, beatmap_id, beatmapset_id,
                         map_title, category, mods, pp, acc, ended_at, source
                     )
                     values (
-                        %(user_id)s, %(username)s, %(country)s, %(beatmap_id)s,
+                        %(user_id)s, %(osu_score_id)s, %(username)s, %(country)s, %(beatmap_id)s,
                         %(beatmapset_id)s, %(map_title)s, %(category)s, %(mods)s,
                         %(pp)s, %(acc)s, %(ended_at)s, %(source)s
                     )
                     on conflict (user_id, beatmap_id, category) do update set
+                        osu_score_id = excluded.osu_score_id,
                         username = excluded.username,
                         country = excluded.country,
                         beatmapset_id = excluded.beatmapset_id,

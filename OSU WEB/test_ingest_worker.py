@@ -54,6 +54,7 @@ class IngestWorkerTests(unittest.TestCase):
             [
                 {
                     "ruleset_id": 0,
+                    "id": 7001,
                     "user_id": 42,
                     "beatmap_id": 100,
                     "pp": 210,
@@ -62,6 +63,7 @@ class IngestWorkerTests(unittest.TestCase):
                 },
                 {
                     "ruleset_id": 0,
+                    "id": 7002,
                     "user_id": 99,
                     "beatmap_id": 101,
                     "pp": 700,
@@ -85,8 +87,41 @@ class IngestWorkerTests(unittest.TestCase):
             {(42, "EZHD"), (99, "HD"), (99, "OVERALL")},
         )
         self.assertEqual(store.score_batches[0]["username"], "KnownPlayer")
+        self.assertEqual(store.score_batches[0]["osu_score_id"], 7001)
         self.assertEqual(store.score_batches[0]["acc"], 98)
         self.assertEqual(store.inserted_players[1]["username"], "Player 99")
+
+    def test_skips_score_id_reused_for_a_different_player_or_map(self):
+        store = FakeStore()
+        ingestor = ScoreIngestor(store)
+        count = ingestor.ingest_scores(
+            [
+                {
+                    "ruleset_id": 0,
+                    "id": 7001,
+                    "user_id": 42,
+                    "beatmap_id": 100,
+                    "pp": 210,
+                    "accuracy": 0.98,
+                    "mods": [{"acronym": "EZ"}],
+                },
+                {
+                    "ruleset_id": 0,
+                    "id": 7001,
+                    "user_id": 99,
+                    "beatmap_id": 101,
+                    "pp": 700,
+                    "accuracy": 0.99,
+                    "mods": [{"acronym": "HD"}],
+                },
+            ]
+        )
+
+        self.assertEqual(count, 1)
+        self.assertEqual(
+            {(row["user_id"], row["osu_score_id"]) for row in store.score_batches},
+            {(42, 7001)},
+        )
 
     def test_catch_up_advances_cursor_across_full_pages(self):
         store = FakeStore()
