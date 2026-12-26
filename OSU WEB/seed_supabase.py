@@ -9,6 +9,11 @@ from typing import Any
 
 from supabase_store import SupabaseStore
 
+try:
+    import psycopg
+except ImportError:
+    psycopg = None
+
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DATA_FILES = (
     ("leaderboard.json", "seed"),
@@ -96,7 +101,59 @@ def batches(records: list[dict[str, Any]]) -> Iterator[list[dict[str, Any]]]:
         yield records[start : start + BATCH_SIZE]
 
 
+def import_from_postgres(database_url: str) -> None:
+    players, scores = load_records()
+    with psycopg.connect(database_url, sslmode="require") as connection:
+        with connection.cursor() as cursor:
+            for batch in batches(players):
+                cursor.executemany(
+                    """
+                    insert into public.players (user_id, username, country)
+                    values (%(user_id)s, %(username)s, %(country)s)
+                    on conflict (user_id) do update set
+                        username = excluded.username,
+                        country = excluded.country,
+                        updated_at = now()
+                    """,
+                    batch,
+                )
+            for batch in batches(scores):
+                cursor.executemany(
+                    """
+                    insert into public.scores (
+                        user_id, username, country, beatmap_id, beatmapset_id,
+                        map_title, category, mods, pp, acc, ended_at, source
+                    )
+                    values (
+                        %(user_id)s, %(username)s, %(country)s, %(beatmap_id)s,
+                        %(beatmapset_id)s, %(map_title)s, %(category)s, %(mods)s,
+                        %(pp)s, %(acc)s, %(ended_at)s, %(source)s
+                    )
+                    on conflict (user_id, beatmap_id, category) do update set
+                        username = excluded.username,
+                        country = excluded.country,
+                        beatmapset_id = excluded.beatmapset_id,
+                        map_title = excluded.map_title,
+                        mods = excluded.mods,
+                        pp = excluded.pp,
+                        acc = excluded.acc,
+                        ended_at = excluded.ended_at,
+                        source = excluded.source,
+                        updated_at = now()
+                    """,
+                    batch,
+                )
+    print(f"Imported {len(players)} players and {len(scores)} unique scores.")
+
+
 def main() -> None:
+    database_url = os.environ.get("DATABASE_URL")
+    if database_url:
+        if psycopg is None:
+            raise SystemExit("Install dependencies: pip install -r requirements.txt")
+        import_from_postgres(database_url)
+        return
+
     store = SupabaseStore.from_env()
     if store is None:
         raise SystemExit(

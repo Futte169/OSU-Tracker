@@ -160,7 +160,7 @@
     realtimeClient
         .channel('public-scores-feed')
         .on('postgres_changes', {
-            event: 'INSERT',
+            event: '*',
             schema: 'public',
             table: 'scores'
         }, () => {
