@@ -1,0 +1,92 @@
+name: Update OSU Leaderboards
+
+on:
+  schedule:
+    # Daily at 04:00 UTC
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Scanner profile (overall, specialist, or both)"
+        required: false
+        default: "both"
+        type: choice
+        options:
+          - both
+          - overall
+          - specialist
+      pages_per_run:
+        description: "Pages per run for specialist deep scan (50 players/page)"
+        required: false
+        default: "50"
+        type: string
+      reset:
+        description: "Reset existing leaderboard JSON before scanning"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: osu-leaderboard-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "OSU WEB/requirements.txt"
+
+      - name: Install dependencies
+        run: pip install -r "OSU WEB/requirements.txt"
+
+      - name: Refresh overall top 1,000 leaderboard
+        if: ${{ github.event_name == 'schedule' || inputs.profile == 'both' || inputs.profile == 'overall' }}
+        working-directory: "OSU WEB"
+        env:
+          OSU_CLIENT_ID: ${{ secrets.OSU_CLIENT_ID }}
+          OSU_CLIENT_SECRET: ${{ secrets.OSU_CLIENT_SECRET }}
+        run: |
+          RESET_FLAG=""
+          if [ "${{ inputs.reset }}" = "true" ]; then
+            RESET_FLAG="--reset"
+          fi
+          python scanner.py --profile overall --start-page 1 --max-pages 20 $RESET_FLAG
+
+      - name: Advance specialist leaderboard scan
+        if: ${{ github.event_name == 'schedule' || inputs.profile == 'both' || inputs.profile == 'specialist' }}
+        working-directory: "OSU WEB"
+        env:
+          OSU_CLIENT_ID: ${{ secrets.OSU_CLIENT_ID }}
+          OSU_CLIENT_SECRET: ${{ secrets.OSU_CLIENT_SECRET }}
+        run: |
+          PAGES="${{ inputs.pages_per_run || '50' }}"
+          RESET_FLAG=""
+          if [ "${{ inputs.reset }}" = "true" ]; then
+            RESET_FLAG="--reset"
+          fi
+          python scanner.py --profile specialist --pages-per-run "$PAGES" --max-pages 200 --wrap $RESET_FLAG
+
+      - name: Commit and push updated leaderboards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "OSU WEB/leaderboard.json" "OSU WEB/leaderboard_progress.json" "OSU WEB/specialist_leaderboard.json" "OSU WEB/specialist_progress.json"
+          if git diff --cached --quiet; then
+            echo "No leaderboard changes to commit."
+          else
+            git commit -m "chore: update osu! leaderboards [skip ci]"
+            git push
+          fi

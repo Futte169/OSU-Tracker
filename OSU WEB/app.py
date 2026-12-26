@@ -3,8 +3,10 @@ from urllib.parse import urlparse
 import json
 import os
 import secrets
+import time
 
 from flask import Flask, redirect, render_template, request, session, url_for
+from supabase_store import SupabaseStore
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
@@ -25,10 +27,12 @@ MOD_ICON_ALIASES = {
 
 _DATA_CACHE = {
     "signature": None,
+    "expires_at": 0.0,
     "leaderboards": {},
     "stats": {},
 }
 _WARNED_FILES = set()
+SUPABASE_STORE = SupabaseStore.from_env()
 
 
 # --- OVERSÆTTELSES LOGIK ---
@@ -155,55 +159,76 @@ def _compute_cache_signature():
     return tuple(sig)
 
 
-def load_combined_data():
+def load_combined_data(force_refresh=False):
     """Load, merge, deduplicate, sort, and compute dominance stats (cached by file mtime)."""
-    signature = _compute_cache_signature()
-    if _DATA_CACHE["signature"] == signature:
+    signature = ("supabase",) if SUPABASE_STORE else _compute_cache_signature()
+    if (
+        not force_refresh
+        and _DATA_CACHE["signature"] == signature
+        and (not SUPABASE_STORE or time.monotonic() < _DATA_CACHE["expires_at"])
+    ):
         return _DATA_CACHE["leaderboards"], _DATA_CACHE["stats"]
 
     combined_leaderboards = {}
 
-    for filename in DATA_FILES:
-        path = os.path.join(basedir, filename)
-        if not os.path.exists(path):
-            continue
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-
-            if not isinstance(data, dict):
-                if filename not in _WARNED_FILES:
-                    print(
-                        f"ADVARSEL: Springer over {filename} (forventede dict, fik {type(data).__name__})."
-                    )
-                    _WARNED_FILES.add(filename)
+    if SUPABASE_STORE:
+        for row in SUPABASE_STORE.fetch_scores():
+            score = {
+                "user": row["username"],
+                "user_id": row["user_id"],
+                "country": row.get("country") or "",
+                "beatmap_id": row["beatmap_id"],
+                "beatmapset_id": row.get("beatmapset_id"),
+                "map": row["map_title"],
+                "mods": row.get("mods") or "",
+                "pp": float(row.get("pp") or 0),
+                "acc": float(row.get("acc") or 0),
+                "ended_at": row.get("ended_at"),
+            }
+            combined_leaderboards.setdefault(row["category"].upper(), {})[
+                _score_identity(score)
+            ] = score
+    else:
+        for filename in DATA_FILES:
+            path = os.path.join(basedir, filename)
+            if not os.path.exists(path):
                 continue
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
 
-            current_lboards = data.get("leaderboards", data)
-            if not isinstance(current_lboards, dict):
-                continue
-
-            for cat, scores in current_lboards.items():
-                if not isinstance(scores, list):
+                if not isinstance(data, dict):
+                    if filename not in _WARNED_FILES:
+                        print(
+                            f"ADVARSEL: Springer over {filename} (forventede dict, fik {type(data).__name__})."
+                        )
+                        _WARNED_FILES.add(filename)
                     continue
-                cat_key = cat.upper()
-                bucket = combined_leaderboards.setdefault(cat_key, {})
-                for raw in scores:
-                    if not isinstance(raw, dict):
+                current_lboards = data.get("leaderboards", data)
+                if not isinstance(current_lboards, dict):
+                    continue
+
+                for cat, scores in current_lboards.items():
+                    if not isinstance(scores, list):
                         continue
-                    user = raw.get("user") or raw.get("username")
-                    if not user or raw.get("beatmap_id") is None:
-                        continue
-                    score = raw.copy()
-                    score.setdefault("user", user)
-                    score["pp"] = float(score.get("pp") or 0)
-                    score["acc"] = float(score.get("acc") or 0)
-                    key = _score_identity(score)
-                    existing = bucket.get(key)
-                    if existing is None or score["pp"] > existing["pp"]:
-                        bucket[key] = score
-        except Exception as e:
-            print(f"FEJL: Kunne ikke læse {filename}: {e}")
+                    cat_key = cat.upper()
+                    bucket = combined_leaderboards.setdefault(cat_key, {})
+                    for raw in scores:
+                        if not isinstance(raw, dict):
+                            continue
+                        user = raw.get("user") or raw.get("username")
+                        if not user or raw.get("beatmap_id") is None:
+                            continue
+                        score = raw.copy()
+                        score.setdefault("user", user)
+                        score["pp"] = float(score.get("pp") or 0)
+                        score["acc"] = float(score.get("acc") or 0)
+                        key = _score_identity(score)
+                        existing = bucket.get(key)
+                        if existing is None or score["pp"] > existing["pp"]:
+                            bucket[key] = score
+            except Exception as e:
+                print(f"FEJL: Kunne ikke læse {filename}: {e}")
 
     final_leaderboards = {}
     final_stats = {}
@@ -222,6 +247,7 @@ def load_combined_data():
         final_stats[cat] = sorted(player_counts.items(), key=lambda x: x[1], reverse=True)[:3]
 
     _DATA_CACHE["signature"] = signature
+    _DATA_CACHE["expires_at"] = time.monotonic() + 30
     _DATA_CACHE["leaderboards"] = final_leaderboards
     _DATA_CACHE["stats"] = final_stats
     return final_leaderboards, final_stats
@@ -239,7 +265,9 @@ def _collect_all_players(all_leaderboards):
 # --- FORSIDE ---
 @app.route("/")
 def home():
-    all_leaderboards, _ = load_combined_data()
+    all_leaderboards, _ = load_combined_data(
+        force_refresh=request.args.get("refresh") == "1"
+    )
     all_players = set()
     unique_scores = {}
     activity_pool = {}
@@ -289,6 +317,8 @@ def home():
         recent_scores=recent_activity,
         activity_is_dated=activity_is_dated,
         all_players=sorted(all_players, key=str.lower),
+        supabase_url=os.environ.get("SUPABASE_URL"),
+        supabase_anon_key=os.environ.get("SUPABASE_ANON_KEY"),
     )
 
 

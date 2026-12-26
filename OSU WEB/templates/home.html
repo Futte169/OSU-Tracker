@@ -42,7 +42,9 @@
 
     <div style="margin-bottom: 60px;">
         <h2 style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-align: left;">
+            {% if supabase_url and supabase_anon_key %}
             <span class="live-indicator"></span>
+            {% endif %}
             {{ t('recent_activity') if activity_is_dated else t('top_highlights') }}
         </h2>
         <div style="background: rgba(26, 26, 34, 0.6); border: 1px solid #333; border-radius: 15px; padding: 10px; max-height: 350px; overflow-y: auto;">
@@ -147,4 +149,34 @@
         }
     }
     </script>
+    {% if supabase_url and supabase_anon_key %}
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+    const realtimeClient = window.supabase.createClient(
+        {{ supabase_url|tojson }},
+        {{ supabase_anon_key|tojson }}
+    );
+    let refreshQueued = false;
+    realtimeClient
+        .channel('public-scores-feed')
+        .on('postgres_changes', {
+            event: 'INSERT',
+            schema: 'public',
+            table: 'scores'
+        }, () => {
+            if (refreshQueued) return;
+            refreshQueued = true;
+            window.setTimeout(() => {
+                const refreshedUrl = new URL(window.location.href);
+                refreshedUrl.searchParams.set('refresh', '1');
+                window.location.replace(refreshedUrl);
+            }, 1000);
+        })
+        .subscribe((status) => {
+            if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                console.error('Supabase Realtime subscription failed:', status);
+            }
+        });
+    </script>
+    {% endif %}
 {% endblock %}

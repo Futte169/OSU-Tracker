@@ -328,6 +328,8 @@ def run_scan(
     mode: str = "osu",
     start_page: int | None = None,
     max_pages: int | None = None,
+    pages_per_run: int | None = None,
+    wrap: bool = False,
     sleep_time: float = 0.1,
     reset: bool = False,
 ) -> None:
@@ -356,16 +358,22 @@ def run_scan(
         start_page = min(progress_pages.values())
     if max_pages is None:
         max_pages = max(PROFILE_CONFIGS[p]["default_max_pages"] for p in active_profiles)
+    if wrap and start_page > max_pages:
+        start_page = 1
+
+    end_page = max_pages
+    if pages_per_run is not None and pages_per_run > 0:
+        end_page = min(max_pages, start_page + pages_per_run - 1)
 
     client = OsuClient(client_id, client_secret)
     client.authenticate()
 
     print(
-        f"--- Scanner startet | profil={profile} | mode={mode} | sider {start_page}..{max_pages} ---"
+        f"--- Scanner startet | profil={profile} | mode={mode} | sider {start_page}..{end_page} (max={max_pages}) ---"
     )
 
-    for page in range(start_page, max_pages + 1):
-        print(f"\n[Side {page}/{max_pages}] Henter spillere...")
+    for page in range(start_page, end_page + 1):
+        print(f"\n[Side {page}/{end_page}] Henter spillere...")
         rank_resp = client.get(f"{API_BASE}/rankings/{mode}/performance", params={"page": page})
         if rank_resp is None:
             print(f"Kunne ikke hente ranking side {page}. Stopper pænt.")
@@ -418,7 +426,8 @@ def run_scan(
             cleaned, stats = finalize_leaderboards(leaderboards[prof], cfg["categories"])
             leaderboards[prof] = cleaned
             atomic_write_json(cfg["data_file"], {"leaderboards": cleaned, "stats": stats})
-            atomic_write_json(cfg["progress_file"], {"next_page": page + 1})
+            next_page = 1 if (wrap and page >= max_pages) else (page + 1)
+            atomic_write_json(cfg["progress_file"], {"next_page": next_page})
 
         print(f"Side {page} færdig og gemt.")
 
@@ -436,6 +445,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--mode", default="osu", help="osu! game mode (default: osu)")
     parser.add_argument("--start-page", type=int, default=None, help="Override saved progress page")
     parser.add_argument("--max-pages", type=int, default=None, help="Last ranking page to scan (50 players/page)")
+    parser.add_argument("--pages-per-run", type=int, default=None, help="Scan at most N pages in this run")
+    parser.add_argument("--wrap", action="store_true", help="Wrap back to page 1 after reaching max-pages")
     parser.add_argument("--sleep", type=float, default=0.1, help="Delay in seconds between player requests")
     parser.add_argument("--reset", action="store_true", help="Ignore existing JSON and progress files")
     args = parser.parse_args(argv)
@@ -445,6 +456,8 @@ def main(argv: list[str] | None = None) -> None:
         mode=args.mode,
         start_page=args.start_page,
         max_pages=args.max_pages,
+        pages_per_run=args.pages_per_run,
+        wrap=args.wrap,
         sleep_time=args.sleep,
         reset=args.reset,
     )
