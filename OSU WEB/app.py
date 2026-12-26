@@ -1,6 +1,7 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from urllib.parse import urlparse
 import json
+import math
 import os
 import secrets
 import time
@@ -145,6 +146,29 @@ def _parse_timestamp(value):
         return dt.timestamp()
     except ValueError:
         return None
+
+
+def _score_timestamp(score):
+    timestamp = _parse_timestamp(score.get("ended_at"))
+    return (
+        timestamp
+        if timestamp is not None
+        else _parse_timestamp(score.get("date"))
+    )
+
+
+def _parse_search_number(value, minimum, maximum):
+    if not value:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        raise ValueError("invalid")
+    if not math.isfinite(number) or number < minimum or (
+        maximum is not None and number > maximum
+    ):
+        raise ValueError("invalid")
+    return number
 
 
 def _compute_cache_signature():
@@ -319,6 +343,202 @@ def home():
         all_players=sorted(all_players, key=str.lower),
         supabase_url=os.environ.get("SUPABASE_URL"),
         supabase_anon_key=os.environ.get("SUPABASE_ANON_KEY"),
+    )
+
+
+@app.route("/search", endpoint="advanced_search")
+def advanced_search():
+    all_leaderboards, _ = load_combined_data()
+    categories = sorted(all_leaderboards)
+    has_dated_scores = any(
+        _score_timestamp(score) is not None
+        for scores in all_leaderboards.values()
+        for score in scores
+    )
+    countries = sorted(
+        {
+            str(score.get("country")).upper()
+            for scores in all_leaderboards.values()
+            for score in scores
+            if score.get("country")
+        }
+    )
+    filters = {
+        key: request.args.get(key, "").strip()
+        for key in (
+            "category",
+            "q",
+            "country",
+            "min_pp",
+            "max_pp",
+            "min_acc",
+            "max_acc",
+            "from",
+            "to",
+            "sort",
+            "direction",
+        )
+    }
+    filters["category"] = filters["category"] or "all"
+    filters["sort"] = filters["sort"] or "pp"
+    filters["direction"] = filters["direction"] or "desc"
+    errors = []
+
+    if filters["category"] != "all" and filters["category"] not in categories:
+        errors.append("search_invalid_category")
+    if filters["sort"] not in {"pp", "acc", "date"}:
+        errors.append("search_invalid_sort")
+    if filters["direction"] not in {"asc", "desc"}:
+        errors.append("search_invalid_direction")
+
+    bounds = {}
+    for key, minimum, maximum in (
+        ("min_pp", 0, None),
+        ("max_pp", 0, None),
+        ("min_acc", 0, 100),
+        ("max_acc", 0, 100),
+    ):
+        try:
+            bounds[key] = _parse_search_number(filters[key], minimum, maximum)
+        except ValueError:
+            bounds[key] = None
+            if "search_invalid_number" not in errors:
+                errors.append("search_invalid_number")
+    if (
+        bounds["min_pp"] is not None
+        and bounds["max_pp"] is not None
+        and bounds["min_pp"] > bounds["max_pp"]
+    ) or (
+        bounds["min_acc"] is not None
+        and bounds["max_acc"] is not None
+        and bounds["min_acc"] > bounds["max_acc"]
+    ):
+        errors.append("search_inverted_number_bounds")
+
+    date_bounds = {}
+    for key in ("from", "to"):
+        try:
+            date_bounds[key] = (
+                date.fromisoformat(filters[key]) if filters[key] else None
+            )
+        except ValueError:
+            date_bounds[key] = None
+            errors.append("search_invalid_date")
+    if (
+        date_bounds["from"] is not None
+        and date_bounds["to"] is not None
+        and date_bounds["from"] > date_bounds["to"]
+    ):
+        errors.append("search_inverted_date_bounds")
+    if not has_dated_scores and (
+        date_bounds["from"] is not None
+        or date_bounds["to"] is not None
+        or filters["sort"] == "date"
+    ):
+        errors.append("search_dates_unavailable")
+
+    try:
+        page = int(request.args.get("page", "1"))
+        if page < 1:
+            raise ValueError
+    except ValueError:
+        page = 1
+        errors.append("search_invalid_page")
+
+    matching = []
+    if not errors:
+        source_categories = (
+            [filters["category"]]
+            if filters["category"] != "all"
+            else categories
+        )
+        query = filters["q"].casefold()
+        country = filters["country"].upper()
+        for category in source_categories:
+            for score in all_leaderboards[category]:
+                user = str(score.get("user") or score.get("username") or "")
+                beatmap = str(score.get("map") or "")
+                if (
+                    query
+                    and query not in user.casefold()
+                    and query not in beatmap.casefold()
+                ):
+                    continue
+                if country and str(score.get("country") or "").upper() != country:
+                    continue
+                pp = float(score.get("pp") or 0)
+                accuracy = float(score.get("acc") or 0)
+                if bounds["min_pp"] is not None and pp < bounds["min_pp"]:
+                    continue
+                if bounds["max_pp"] is not None and pp > bounds["max_pp"]:
+                    continue
+                if bounds["min_acc"] is not None and accuracy < bounds["min_acc"]:
+                    continue
+                if bounds["max_acc"] is not None and accuracy > bounds["max_acc"]:
+                    continue
+                timestamp = _score_timestamp(score)
+                if date_bounds["from"] is not None or date_bounds["to"] is not None:
+                    if timestamp is None:
+                        continue
+                    score_date = datetime.fromtimestamp(timestamp, timezone.utc).date()
+                    if (
+                        date_bounds["from"] is not None
+                        and score_date < date_bounds["from"]
+                    ):
+                        continue
+                    if (
+                        date_bounds["to"] is not None
+                        and score_date > date_bounds["to"]
+                    ):
+                        continue
+                result = score.copy()
+                result["category"] = category
+                result["_timestamp"] = timestamp
+                matching.append(result)
+
+        sort_key = {
+            "pp": lambda score: float(score.get("pp") or 0),
+            "acc": lambda score: float(score.get("acc") or 0),
+            "date": lambda score: score["_timestamp"] or 0,
+        }[filters["sort"]]
+        if filters["sort"] == "date":
+            dated = [score for score in matching if score["_timestamp"] is not None]
+            undated = [score for score in matching if score["_timestamp"] is None]
+            matching = sorted(
+                dated, key=sort_key, reverse=filters["direction"] == "desc"
+            ) + undated
+        else:
+            matching.sort(key=sort_key, reverse=filters["direction"] == "desc")
+
+    result_count = len(matching)
+    per_page = 50
+    page_count = max(1, math.ceil(result_count / per_page))
+    page = min(page, page_count)
+    page_scores = matching[(page - 1) * per_page : page * per_page]
+    filter_params = {key: value for key, value in filters.items() if value}
+    previous_url = (
+        url_for("advanced_search", **{**filter_params, "page": page - 1})
+        if page > 1
+        else None
+    )
+    next_url = (
+        url_for("advanced_search", **{**filter_params, "page": page + 1})
+        if page < page_count
+        else None
+    )
+    return render_template(
+        "advanced_search.html",
+        categories=categories,
+        countries=countries,
+        has_dated_scores=has_dated_scores,
+        filters=filters,
+        errors=errors,
+        scores=page_scores,
+        result_count=result_count,
+        page=page,
+        page_count=page_count,
+        previous_url=previous_url,
+        next_url=next_url,
     )
 
 

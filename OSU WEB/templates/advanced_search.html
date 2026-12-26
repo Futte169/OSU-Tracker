@@ -1,0 +1,136 @@
+{% extends "layout.html" %}
+{% block title %}{{ t('advanced_search') }} — osu! Specialist Bank{% endblock %}
+
+{% block content %}
+    <a href="/" class="search-back-link">{{ t('back_to_home') }}</a>
+    <h1>{{ t('advanced_search') }}</h1>
+
+    <form action="{{ url_for('advanced_search') }}" method="GET" class="advanced-search-form">
+        <label>
+            {{ t('category') }}
+            <select name="category">
+                <option value="all" {% if filters.category == 'all' %}selected{% endif %}>{{ t('search_all_categories') }}</option>
+                {% for category in categories %}
+                <option value="{{ category }}" {% if filters.category == category %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            {{ t('search_text') }}
+            <input type="text" name="q" value="{{ filters.q }}" placeholder="{{ t('search_player_placeholder') }}">
+        </label>
+        <label>
+            {{ t('search_country') }}
+            <select name="country">
+                <option value="">{{ t('search_any_country') }}</option>
+                {% for country in countries %}
+                <option value="{{ country }}" {% if filters.country|upper == country %}selected{% endif %}>{{ country }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            {{ t('search_min_pp') }}
+            <input type="number" name="min_pp" min="0" step="any" value="{{ filters.min_pp }}">
+        </label>
+        <label>
+            {{ t('search_max_pp') }}
+            <input type="number" name="max_pp" min="0" step="any" value="{{ filters.max_pp }}">
+        </label>
+        <label>
+            {{ t('search_min_accuracy') }}
+            <input type="number" name="min_acc" min="0" max="100" step="any" value="{{ filters.min_acc }}">
+        </label>
+        <label>
+            {{ t('search_max_accuracy') }}
+            <input type="number" name="max_acc" min="0" max="100" step="any" value="{{ filters.max_acc }}">
+        </label>
+        {% if has_dated_scores %}
+        <label>
+            {{ t('search_from') }}
+            <input type="date" name="from" value="{{ filters['from'] }}">
+        </label>
+        <label>
+            {{ t('search_to') }}
+            <input type="date" name="to" value="{{ filters.to }}">
+        </label>
+        {% endif %}
+        <label>
+            {{ t('search_sort') }}
+            <select name="sort">
+                <option value="pp" {% if filters.sort == 'pp' %}selected{% endif %}>PP</option>
+                <option value="acc" {% if filters.sort == 'acc' %}selected{% endif %}>{{ t('accuracy') }}</option>
+                {% if has_dated_scores %}
+                <option value="date" {% if filters.sort == 'date' %}selected{% endif %}>{{ t('search_date') }}</option>
+                {% endif %}
+            </select>
+        </label>
+        <label>
+            {{ t('search_direction') }}
+            <select name="direction">
+                <option value="desc" {% if filters.direction == 'desc' %}selected{% endif %}>{{ t('search_descending') }}</option>
+                <option value="asc" {% if filters.direction == 'asc' %}selected{% endif %}>{{ t('search_ascending') }}</option>
+            </select>
+        </label>
+        <button type="submit" class="advanced-search-submit">{{ t('search_submit') }}</button>
+    </form>
+
+    {% if not has_dated_scores and 'search_dates_unavailable' not in errors %}
+    <p class="search-data-note" role="status">{{ t('search_dates_unavailable') }}</p>
+    {% endif %}
+
+    {% if errors %}
+    <div class="search-validation-message" role="alert">
+        {% for error in errors %}
+        <p>{{ t(error) }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <p class="search-result-count">{{ t('search_results_count') }}: {{ result_count }}</p>
+    <table class="responsive-score-table">
+        <thead>
+            <tr>
+                <th>{{ t('rank') }}</th>
+                <th>{{ t('player_header') }}</th>
+                <th>{{ t('category') }}</th>
+                <th>PP</th>
+                <th>{{ t('accuracy') }}</th>
+                <th>{{ t('beatmap') }}</th>
+                {% if has_dated_scores %}
+                <th>{{ t('search_date') }}</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in scores %}
+            <tr class="leaderboard-row">
+                <td><span class="score-card-label" aria-hidden="true">{{ t('rank') }}</span>{{ (page - 1) * 50 + loop.index }}</td>
+                <td class="user"><span class="score-card-label" aria-hidden="true">{{ t('player_header') }}</span><a href="{{ url_for('player_profile', username=s.user or s.username) }}">{{ s.user or s.username }}</a></td>
+                <td><span class="score-card-label" aria-hidden="true">{{ t('category') }}</span>{{ s.category }}</td>
+                <td class="pp"><span class="score-card-label" aria-hidden="true">PP</span>{{ "%.2f"|format(s.pp|float) }}</td>
+                <td class="acc"><span class="score-card-label" aria-hidden="true">{{ t('accuracy') }}</span>{{ "%.2f"|format(s.acc|float) }}%</td>
+                <td class="map"><span class="score-card-label" aria-hidden="true">{{ t('beatmap') }}</span><a href="https://osu.ppy.sh/b/{{ s.beatmap_id }}" target="_blank" rel="noopener">{{ s.map }}</a></td>
+                {% if has_dated_scores %}
+                <td><span class="score-card-label" aria-hidden="true">{{ t('search_date') }}</span>{{ s.ended_at or s.date or t('search_no_date') }}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not scores and not errors %}
+    <p>{{ t('no_results') }}</p>
+    {% endif %}
+
+    {% if page_count > 1 %}
+    <nav class="menu search-pagination" aria-label="{{ t('search_pagination') }}">
+        {% if previous_url %}
+        <a href="{{ previous_url }}">{{ t('search_previous') }}</a>
+        {% endif %}
+        <span>{{ page }} / {{ page_count }}</span>
+        {% if next_url %}
+        <a href="{{ next_url }}">{{ t('search_next') }}</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+{% endblock %}

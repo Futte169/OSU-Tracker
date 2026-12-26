@@ -61,7 +61,7 @@
         </form>
     </div>
 
-    <table>
+    <table class="responsive-score-table">
         <thead>
             <tr>
                 <th>{{ t('rank') }}</th>
@@ -81,8 +81,9 @@
                        rgba(26, 26, 34, 0.4) 100%), 
                     url('https://assets.ppy.sh/beatmaps/{{ s.beatmapset_id if s.beatmapset_id else s.beatmap_id }}/covers/cover.jpg');">
                 
-                <td class="rank">#{{ s.rank }}</td>
+                <td class="rank"><span class="score-card-label" aria-hidden="true">{{ t('rank') }}</span>#{{ s.rank }}</td>
                 <td class="user">
+                    <span class="score-card-label" aria-hidden="true">{{ t('player_header') }}</span>
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <img src="https://a.ppy.sh/{{ s.user_id }}" 
                              loading="lazy"
@@ -101,12 +102,12 @@
                         </a>
                     </div>
                 </td>
-                <td class="pp">{{ "%.2f"|format(s.pp) }}</td>
-                <td class="acc {{ 'acc-ss' if s.acc == 100 }}">
+                <td class="pp"><span class="score-card-label" aria-hidden="true">PP</span>{{ "%.2f"|format(s.pp) }}</td>
+                <td class="acc {{ 'acc-ss' if s.acc == 100 }}"><span class="score-card-label" aria-hidden="true">{{ t('accuracy') }}</span>
                     {{ "%.2f"|format(s.acc) }}%
                 </td>
                 
-                <td class="mods-container-cell">
+                <td class="mods-container-cell"><span class="score-card-label" aria-hidden="true">Mods</span>
                     <div class="mods-container">
                         {% for token in get_mod_tokens(s.mods) %}
                             {% if token.icon %}
@@ -120,7 +121,7 @@
                     </div>
                 </td>
 
-                <td class="map">
+                <td class="map"><span class="score-card-label" aria-hidden="true">{{ t('beatmap') }}</span>
                     <a href="https://osu.ppy.sh/b/{{ s.beatmap_id }}" target="_blank">
                         {{ s.map }}
                     </a>
