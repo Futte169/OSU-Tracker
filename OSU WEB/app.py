@@ -194,6 +194,7 @@ def load_combined_data(force_refresh=False):
         return _DATA_CACHE["leaderboards"], _DATA_CACHE["stats"]
 
     combined_leaderboards = {}
+    canonical_names = {}
 
     if SUPABASE_STORE:
         for row in SUPABASE_STORE.fetch_scores():
@@ -247,12 +248,35 @@ def load_combined_data(force_refresh=False):
                         score.setdefault("user", user)
                         score["pp"] = float(score.get("pp") or 0)
                         score["acc"] = float(score.get("acc") or 0)
+                        user_id = score.get("user_id")
+                        if user_id is not None:
+                            try:
+                                user_id = int(user_id)
+                            except (TypeError, ValueError):
+                                user_id = None
+                            if user_id is not None:
+                                score["user_id"] = user_id
+                                priority = 0 if cat_key == "OVERALL" else 1
+                                candidate = (priority, score["pp"], user)
+                                current = canonical_names.get(user_id)
+                                if (
+                                    current is None
+                                    or priority < current[0]
+                                    or (priority == current[0] and candidate[1] > current[1])
+                                ):
+                                    canonical_names[user_id] = candidate
                         key = _score_identity(score)
                         existing = bucket.get(key)
                         if existing is None or score["pp"] > existing["pp"]:
                             bucket[key] = score
             except Exception as e:
                 print(f"FEJL: Kunne ikke læse {filename}: {e}")
+
+        for bucket in combined_leaderboards.values():
+            for score in bucket.values():
+                user_id = score.get("user_id")
+                if user_id in canonical_names:
+                    score["user"] = canonical_names[user_id][2]
 
     final_leaderboards = {}
     final_stats = {}
@@ -267,8 +291,19 @@ def load_combined_data(force_refresh=False):
         player_counts = {}
         for sc in ranked[:100]:
             name = sc["user"]
-            player_counts[name] = player_counts.get(name, 0) + 1
-        final_stats[cat] = sorted(player_counts.items(), key=lambda x: x[1], reverse=True)[:3]
+            player_key = sc.get("user_id")
+            if player_key is None:
+                player_key = name.casefold()
+            current = player_counts.get(player_key)
+            if current is None:
+                player_counts[player_key] = [name, 1]
+            else:
+                current[1] += 1
+        final_stats[cat] = sorted(
+            ((name, count) for name, count in player_counts.values()),
+            key=lambda item: item[1],
+            reverse=True,
+        )[:3]
 
     _DATA_CACHE["signature"] = signature
     _DATA_CACHE["expires_at"] = time.monotonic() + 30

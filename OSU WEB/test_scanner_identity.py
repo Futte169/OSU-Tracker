@@ -1,6 +1,6 @@
 import unittest
 
-from scanner import build_score_record
+from scanner import build_score_record, finalize_leaderboards
 
 
 class ScannerIdentityTests(unittest.TestCase):
@@ -41,6 +41,19 @@ class ScannerIdentityTests(unittest.TestCase):
         )
 
         self.assertIsNone(record)
+
+    def test_dominance_stats_group_name_changes_by_user_id(self):
+        _, stats = finalize_leaderboards(
+            {
+                "OVERALL": [
+                    {"user_id": 42, "user": "CurrentName", "beatmap_id": 1, "pp": 200},
+                    {"user_id": 42, "user": "OldName", "beatmap_id": 2, "pp": 180},
+                ]
+            },
+            ("OVERALL",),
+        )
+
+        self.assertEqual(stats["OVERALL"], [["CurrentName", 2]])
 
 
 if __name__ == "__main__":

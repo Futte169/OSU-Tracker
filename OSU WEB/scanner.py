@@ -203,11 +203,22 @@ def finalize_leaderboards(
         )[:top_n]
         cleaned[cat] = final_list
 
-        counts: dict[str, int] = {}
+        counts: dict[Any, tuple[str, int]] = {}
         for sc in final_list:
             name = sc["user"]
-            counts[name] = counts.get(name, 0) + 1
-        stats[cat] = [[name, count] for name, count in sorted(counts.items(), key=lambda x: x[1], reverse=True)[:3]]
+            identity = sc.get("user_id")
+            if identity is None:
+                identity = name.casefold()
+            current = counts.get(identity)
+            counts[identity] = (
+                (name, 1) if current is None else (current[0], current[1] + 1)
+            )
+        stats[cat] = [
+            [name, count]
+            for name, count in sorted(
+                counts.values(), key=lambda item: item[1], reverse=True
+            )[:3]
+        ]
 
     return cleaned, stats
 
