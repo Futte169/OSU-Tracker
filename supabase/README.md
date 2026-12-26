@@ -18,9 +18,13 @@ cd "OSU WEB"
 python3 seed_supabase.py
 ```
 
-The importer batches and upserts players and scores, so it can safely be rerun
-after an interrupted import. When the service role variables are absent, the
+The importer atomically replaces the `seed` snapshot and upserts current score
+values. It can safely be rerun. When the service role variables are absent, the
 Flask app continues to use the JSON files for local development.
+
+The scheduled GitHub Actions scanner also syncs refreshed JSON scores to
+Supabase. Configure repository secrets `SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY` so that step can write to the project.
 
 ## Live score ingestion
 
@@ -39,9 +43,9 @@ not a durable archive; it retains up to 30 days and does not guarantee
 availability or data retention. The worker starts at the current cache head on
 first run rather than importing the cache's entire history.
 
-Apply the `20261226211146_live_score_ingestion.sql` migration before starting
-the worker. Its database function only replaces a stored score when the new
-play has higher PP.
+The `20261226211146_live_score_ingestion.sql` and
+`20261226212043_replace_seed_snapshot.sql` migrations provide the worker's
+highest-PP upsert and the atomic seed refresh used by GitHub Actions.
 
 Scores from the feed do not include player or beatmap metadata. Existing seeded
 player names/countries are preserved; new users/maps display ID-based labels

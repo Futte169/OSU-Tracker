@@ -103,6 +103,7 @@ def batches(records: list[dict[str, Any]]) -> Iterator[list[dict[str, Any]]]:
 
 def import_from_postgres(database_url: str) -> None:
     players, scores = load_records()
+    _validate_snapshot(players, scores)
     with psycopg.connect(database_url, sslmode="require") as connection:
         with connection.cursor() as cursor:
             for batch in batches(players):
@@ -117,6 +118,9 @@ def import_from_postgres(database_url: str) -> None:
                     """,
                     batch,
                 )
+            cursor.execute(
+                "delete from public.scores where source in ('seed', 'seed-local')"
+            )
             for batch in batches(scores):
                 cursor.executemany(
                     """
@@ -143,6 +147,22 @@ def import_from_postgres(database_url: str) -> None:
                     """,
                     batch,
                 )
+            cursor.execute(
+                """
+                insert into public.ingest_state (
+                    source, cursor_string, last_run_at, scores_ingested, metadata
+                )
+                values (
+                    'seed-sync', null, now(), %s,
+                    jsonb_build_object('players', %s, 'scores', %s)
+                )
+                on conflict (source) do update set
+                    last_run_at = excluded.last_run_at,
+                    scores_ingested = excluded.scores_ingested,
+                    metadata = excluded.metadata
+                """,
+                (len(scores), len(players), len(scores)),
+            )
     print(f"Imported {len(players)} players and {len(scores)} unique scores.")
 
 
@@ -161,12 +181,16 @@ def main() -> None:
         )
 
     players, scores = load_records()
-    for batch in batches(players):
-        store.upsert_players(batch)
-    for batch in batches(scores):
-        store.upsert_scores(batch)
+    _validate_snapshot(players, scores)
+    affected = store.replace_seed_snapshot(players, scores)
+    print(f"Synced {len(players)} players and {affected} scores to Supabase.")
 
-    print(f"Imported {len(players)} players and {len(scores)} unique scores.")
+
+def _validate_snapshot(
+    players: list[dict[str, Any]], scores: list[dict[str, Any]]
+) -> None:
+    if not players or not scores:
+        raise ValueError("Refusing to replace the Supabase seed snapshot with empty data.")
 
 
 if __name__ == "__main__":

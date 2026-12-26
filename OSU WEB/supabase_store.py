@@ -104,6 +104,21 @@ class SupabaseStore:
     def upsert_scores(self, scores: list[dict[str, Any]]) -> None:
         self._upsert("scores", "user_id,beatmap_id,category", scores)
 
+    def replace_seed_snapshot(
+        self, players: list[dict[str, Any]], scores: list[dict[str, Any]]
+    ) -> int:
+        response = self.session.post(
+            f"{self.rest_url}/rpc/replace_seed_snapshot",
+            headers={
+                **self.headers,
+                "Content-Type": "application/json",
+            },
+            json={"player_rows": players, "score_rows": scores},
+            timeout=self.timeout,
+        )
+        response.raise_for_status()
+        return int(response.json())
+
     def ingest_live_scores(self, scores: list[dict[str, Any]]) -> int:
         if not scores:
             return 0

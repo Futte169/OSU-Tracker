@@ -90,3 +90,10 @@ jobs:
             git commit -m "chore: update osu! leaderboards [skip ci]"
             git push
           fi
+
+      - name: Sync refreshed scores to Supabase
+        working-directory: "OSU WEB"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python seed_supabase.py
