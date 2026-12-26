@@ -1,7 +1,8 @@
 {% extends "layout.html" %}
+{% block title %}{{ username }} — osu! Specialist Bank{% endblock %}
 
 {% block content %}
-    <div style="background: rgba(37, 37, 45, 0.6); border-radius: 20px; padding: 30px; margin-bottom: 30px; border: 1px solid #333; display: flex; align-items: center; gap: 30px; margin-top: 20px;">
+    <div class="player-header" style="background: rgba(37, 37, 45, 0.6); border-radius: 20px; padding: 30px; margin-bottom: 30px; border: 1px solid #333; display: flex; align-items: center; gap: 30px; margin-top: 20px;">
         
         {% if scores %}
         <div style="position: relative;">
@@ -12,11 +13,28 @@
         {% endif %}
 
         <div style="flex-grow: 1;">
-            <h1 style="margin: 0; font-size: 2.5em;">{{ t('home_title') if lang == 'en' else 'Profil for' }} {{ username }}</h1>
+            <h1 style="margin: 0; font-size: 2.5em;">
+                {{ t('profile_for') }} {{ username }}
+                {% if scores and scores[0].country %}
+                <img src="https://flagcdn.com/{{ scores[0].country|lower }}.svg"
+                     style="width: 28px; height: auto; vertical-align: middle; margin-left: 8px; border-radius: 3px;"
+                     alt="{{ scores[0].country }}">
+                {% endif %}
+            </h1>
             <p style="color: #aaa; margin: 5px 0;">
                 {{ t('specialist_in') }} 
-                <span style="color: var(--osu-pink);">{{ scores|length }}</span> 
+                <span style="color: var(--osu-pink); font-weight: bold;">{{ category_count }}</span> 
                 {{ t('unique_categories') }}
+                &middot;
+                <span style="color: var(--osu-yellow); font-weight: bold;">{{ scores|length }}</span> {{ t('scores_label') }}
+                {% if first_place_count %}
+                &middot;
+                <span style="color: #FFD700; font-weight: bold;">{{ first_place_count }}</span> {{ t('top_1_count') }}
+                {% endif %}
+                {% if best_rank %}
+                &middot;
+                {{ t('best_rank') }}: <span style="color: var(--osu-blue); font-weight: bold;">#{{ best_rank }}</span>
+                {% endif %}
             </p>
             
             <div style="margin-top: 15px;">
@@ -53,7 +71,7 @@
             {% for s in scores %}
             <tr class="leaderboard-row" 
                 style="background-image: linear-gradient(to right, rgba(26,26,34,1) 0%, rgba(26,26,34,0.8) 25%, rgba(26,26,34,0.4) 100%), 
-                url('https://assets.ppy.sh/beatmaps/{{ s.beatmapset_id if s.beatmapset_id else s.beatmap_id }}/covers/cover@2x.jpg');">
+                url('https://assets.ppy.sh/beatmaps/{{ s.beatmapset_id if s.beatmapset_id else s.beatmap_id }}/covers/cover.jpg');">
                 
                 <td class="rank-cell" style="font-weight: bold; text-align: center; padding: 15px 10px;">
                     {% if s.global_rank == 1 %}
@@ -72,14 +90,13 @@
                 <td class="acc">{{ "%.2f"|format(s.acc) }}%</td>
                 <td class="mods-container-cell">
                     <div class="mods-container">
-                        {% if s.mods and s.mods != "NM" %}
-                            {% for i in range(0, s.mods|length, 2) %}
-                                {% set mod = s.mods[i:i+2]|lower %}
-                                <img src="{{ url_for('static', filename='mods/' + mod + '.png') }}" class="mod-icon">
-                            {% endfor %}
-                        {% else %}
-                            <img src="{{ url_for('static', filename='mods/nomod.png') }}" class="mod-icon">
-                        {% endif %}
+                        {% for token in get_mod_tokens(s.mods) %}
+                            {% if token.icon %}
+                                <img src="{{ url_for('static', filename='mods/' + token.icon) }}" class="mod-icon" alt="{{ token.code }}">
+                            {% else %}
+                                <span class="mod-badge">{{ token.code }}</span>
+                            {% endif %}
+                        {% endfor %}
                     </div>
                 </td>
                 <td class="map">

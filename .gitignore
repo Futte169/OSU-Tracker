@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+*.tmp
+.tmp_*.json
 venv/
 .idea/
 .vscode/

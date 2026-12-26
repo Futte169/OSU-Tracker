@@ -177,3 +177,76 @@ th { color: #aaa; text-transform: uppercase; font-size: 0.8em; padding: 15px; }
     transform: scale(1.2) rotate(5deg);
     z-index: 10;
 }
+
+.mod-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #383847;
+    border: 1px solid var(--osu-pink);
+    color: #fff;
+    font-size: 0.72em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+/* RESPONSIVE LAYOUT */
+.process-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.search-input-lg {
+    padding: 15px 50px 15px 25px;
+    border-radius: 30px;
+    border: 2px solid var(--osu-pink);
+    background: #25252d;
+    color: white;
+    width: min(400px, 85vw);
+    font-size: 1.1em;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search-input-sm {
+    padding: 12px 45px 12px 20px;
+    border-radius: 25px;
+    border: 2px solid var(--osu-pink);
+    background: #25252d;
+    color: white;
+    width: min(300px, 85vw);
+    outline: none;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .process-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .flow-container {
+        flex-direction: column;
+        align-items: center !important;
+        gap: 15px;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+
+    .player-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    table {
+        font-size: 0.85em;
+    }
+
+    .user {
+        min-width: 140px;
+    }
+}

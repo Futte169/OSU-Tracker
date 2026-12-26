@@ -1,186 +1,377 @@
-from flask import Flask, render_template, request, session, redirect, url_for
+from datetime import datetime, timezone
+from urllib.parse import urlparse
 import json
 import os
+import secrets
+
+from flask import Flask, redirect, render_template, request, session, url_for
 
 app = Flask(__name__)
-# Secret key er påkrævet for at bruge session (sprogvalg)
-app.secret_key = "osu_specialist_bank_key_123" 
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 # Dynamisk sti så den virker både lokalt og på Render
 basedir = os.path.abspath(os.path.dirname(__file__))
+ALLOWED_LANGS = {"da", "en"}
+DATA_FILES = [
+    "leaderboard.json",
+    "specialist_leaderboard.json",
+    "specialist_leaderboard_Local.json",
+]
+MOD_ICON_ALIASES = {
+    "cl": "mod-classic.png",
+    "v2": "mod-score-v2.png",
+    "sv2": "mod-score-v2.png",
+}
+
+_DATA_CACHE = {
+    "signature": None,
+    "leaderboards": {},
+    "stats": {},
+}
+_WARNED_FILES = set()
+
 
 # --- OVERSÆTTELSES LOGIK ---
 def load_translations():
-    path = os.path.join(basedir, 'translations.json')
+    path = os.path.join(basedir, "translations.json")
     if os.path.exists(path):
         try:
-            with open(path, 'r', encoding='utf-8') as f:
+            with open(path, "r", encoding="utf-8") as f:
                 return json.load(f)
         except Exception as e:
             print(f"FEJL: Kunne ikke læse translations.json: {e}")
     return {
-        "da": {"Vores Proces": "Vores Proces"},
-        "en": {"Vores Proces": "Our Process"}
+        "da": {"our_process": "Vores Proces"},
+        "en": {"our_process": "Our Process"},
     }
+
 
 translations = load_translations()
 
-@app.context_processor
-def inject_translate():
-    """Gør t(key) funktionen tilgængelig i alle HTML skabeloner via {{ t('nøgle') }}"""
-    def t(key):
-        lang = session.get('lang', 'da')
-        return translations.get(lang, translations.get('da', {})).get(key, key)
-    return dict(t=t)
 
-@app.route('/set_lang/<lang>')
+def _discover_mod_icons():
+    mods_dir = os.path.join(basedir, "static", "mods")
+    icons = {}
+    if os.path.isdir(mods_dir):
+        for name in os.listdir(mods_dir):
+            if name.lower().endswith(".png") and "(" not in name:
+                stem = os.path.splitext(name)[0].lower()
+                icons[stem] = name
+    return icons
+
+
+MOD_ICONS = _discover_mod_icons()
+
+
+def get_mod_tokens(mods_value):
+    """Split a mod string (e.g. 'HDHRSDNC') into display items with optional PNG icon filenames."""
+    if not mods_value:
+        return [{"code": "NM", "icon": MOD_ICONS.get("nomod")}]
+
+    if isinstance(mods_value, list):
+        raw_codes = [
+            (m.get("acronym") if isinstance(m, dict) else str(m)).upper()
+            for m in mods_value
+            if m
+        ]
+    else:
+        s = str(mods_value).strip().upper()
+        if not s or s in ("OVERALL", "NM"):
+            return [{"code": "NM", "icon": MOD_ICONS.get("nomod")}]
+        raw_codes = [s[i : i + 2] for i in range(0, len(s), 2)]
+
+    tokens = []
+    for code in raw_codes:
+        key = code.lower()
+        icon = MOD_ICONS.get(key)
+        if not icon and key in MOD_ICON_ALIASES:
+            alias_file = MOD_ICON_ALIASES[key]
+            if os.path.exists(os.path.join(basedir, "static", "mods", alias_file)):
+                icon = alias_file
+        tokens.append({"code": code, "icon": icon})
+    return tokens
+
+
+@app.context_processor
+def inject_helpers():
+    """Expose t(key), current lang, and mod icon helper in all templates."""
+    lang = session.get("lang", "da")
+    if lang not in ALLOWED_LANGS:
+        lang = "da"
+
+    def t(key):
+        return translations.get(lang, translations.get("da", {})).get(key, key)
+
+    return dict(t=t, lang=lang, get_mod_tokens=get_mod_tokens)
+
+
+def _is_safe_referrer(referrer):
+    if not referrer:
+        return False
+    parsed = urlparse(referrer)
+    if not parsed.netloc:
+        return referrer.startswith("/") and not referrer.startswith("//")
+    return parsed.netloc == request.host and parsed.scheme in ("http", "https")
+
+
+@app.route("/set_lang/<lang>")
 def set_lang(lang):
-    """Skifter sprog og sender brugeren tilbage til hvor de kom fra"""
-    session['lang'] = lang
-    return redirect(request.referrer or url_for('home'))
+    """Switch language safely and redirect back to the current page."""
+    if lang in ALLOWED_LANGS:
+        session["lang"] = lang
+    target = request.referrer if _is_safe_referrer(request.referrer) else url_for("home")
+    return redirect(target)
+
 
 # --- DATA LOGIK ---
-def load_combined_data():
-    """Henter data fra begge filer og sikrer unikke scores i hver kategori."""
-    combined_leaderboards = {}
-    combined_stats = {}
-    data_files = ['leaderboard.json', 'specialist_leaderboard.json']
-    
-    for filename in data_files:
+def _score_identity(score):
+    user_key = score.get("user_id")
+    if user_key is None:
+        user_key = (score.get("user") or score.get("username") or "").lower()
+    return f"{user_key}_{score.get('beatmap_id')}"
+
+
+def _parse_timestamp(value):
+    if not value or not isinstance(value, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except ValueError:
+        return None
+
+
+def _compute_cache_signature():
+    sig = []
+    for filename in DATA_FILES:
         path = os.path.join(basedir, filename)
         if os.path.exists(path):
-            try:
-                with open(path, 'r', encoding='utf-8') as f:
-                    data = json.load(f)
-                    # Håndterer både gamle og nye JSON formater
-                    current_lboards = data.get("leaderboards", data) if isinstance(data, dict) else {}
-                    current_stats = data.get("stats", {}) if isinstance(data, dict) else {}
+            stat = os.stat(path)
+            sig.append((filename, stat.st_mtime_ns, stat.st_size))
+        else:
+            sig.append((filename, None, None))
+    return tuple(sig)
 
-                    for cat, scores in current_lboards.items():
-                        if cat not in combined_leaderboards:
-                            combined_leaderboards[cat] = []
-                        
-                        existing_ids = {f"{s.get('user')}_{s.get('beatmap_id')}_{s.get('pp')}" for s in combined_leaderboards[cat]}
-                        
-                        for s in scores:
-                            score_id = f"{s.get('user')}_{s.get('beatmap_id')}_{s.get('pp')}"
-                            if score_id not in existing_ids:
-                                combined_leaderboards[cat].append(s)
-                                existing_ids.add(score_id)
-                    
-                    combined_stats.update(current_stats)
-            except Exception as e:
-                print(f"FEJL: Kunne ikke læse {filename}: {e}")
-    
-    # Sortér hver kategori efter PP
-    for cat in combined_leaderboards:
-        combined_leaderboards[cat] = sorted(combined_leaderboards[cat], key=lambda x: x.get('pp', 0), reverse=True)
-        
-    return combined_leaderboards, combined_stats
+
+def load_combined_data():
+    """Load, merge, deduplicate, sort, and compute dominance stats (cached by file mtime)."""
+    signature = _compute_cache_signature()
+    if _DATA_CACHE["signature"] == signature:
+        return _DATA_CACHE["leaderboards"], _DATA_CACHE["stats"]
+
+    combined_leaderboards = {}
+
+    for filename in DATA_FILES:
+        path = os.path.join(basedir, filename)
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+
+            if not isinstance(data, dict):
+                if filename not in _WARNED_FILES:
+                    print(
+                        f"ADVARSEL: Springer over {filename} (forventede dict, fik {type(data).__name__})."
+                    )
+                    _WARNED_FILES.add(filename)
+                continue
+
+            current_lboards = data.get("leaderboards", data)
+            if not isinstance(current_lboards, dict):
+                continue
+
+            for cat, scores in current_lboards.items():
+                if not isinstance(scores, list):
+                    continue
+                cat_key = cat.upper()
+                bucket = combined_leaderboards.setdefault(cat_key, {})
+                for raw in scores:
+                    if not isinstance(raw, dict):
+                        continue
+                    user = raw.get("user") or raw.get("username")
+                    if not user or raw.get("beatmap_id") is None:
+                        continue
+                    score = raw.copy()
+                    score.setdefault("user", user)
+                    score["pp"] = float(score.get("pp") or 0)
+                    score["acc"] = float(score.get("acc") or 0)
+                    key = _score_identity(score)
+                    existing = bucket.get(key)
+                    if existing is None or score["pp"] > existing["pp"]:
+                        bucket[key] = score
+        except Exception as e:
+            print(f"FEJL: Kunne ikke læse {filename}: {e}")
+
+    final_leaderboards = {}
+    final_stats = {}
+
+    for cat, bucket in combined_leaderboards.items():
+        ranked = sorted(bucket.values(), key=lambda x: x["pp"], reverse=True)
+        for idx, score in enumerate(ranked, start=1):
+            score["rank"] = idx
+        final_leaderboards[cat] = ranked
+
+        # Recompute top-3 dominance from merged top 100
+        player_counts = {}
+        for sc in ranked[:100]:
+            name = sc["user"]
+            player_counts[name] = player_counts.get(name, 0) + 1
+        final_stats[cat] = sorted(player_counts.items(), key=lambda x: x[1], reverse=True)[:3]
+
+    _DATA_CACHE["signature"] = signature
+    _DATA_CACHE["leaderboards"] = final_leaderboards
+    _DATA_CACHE["stats"] = final_stats
+    return final_leaderboards, final_stats
+
+
+def _collect_all_players(all_leaderboards):
+    players = set()
+    for scores in all_leaderboards.values():
+        for s in scores:
+            if s.get("user"):
+                players.add(s["user"])
+    return sorted(players, key=str.lower)
+
 
 # --- FORSIDE ---
-@app.route('/')
+@app.route("/")
 def home():
     all_leaderboards, _ = load_combined_data()
     all_players = set()
     unique_scores = {}
-    recent_activity = []
+    activity_pool = {}
 
     for mod_cat, scores in all_leaderboards.items():
-        # Tag de 3 nyeste fra hver kategori til loggen
-        cat_recent = scores[:3] 
-        for s in cat_recent:
-            if s.get('user'):
-                r_meta = s.copy()
-                r_meta['category'] = mod_cat
-                recent_activity.append(r_meta)
-
         for s in scores:
-            user = s.get('user')
-            b_id = s.get('beatmap_id')
-            pp_val = s.get('pp')
-            if user and b_id:
+            user = s.get("user")
+            b_id = s.get("beatmap_id")
+            if user and b_id is not None:
                 all_players.add(user)
-                score_key = f"{user}_{b_id}_{pp_val}"
-                if score_key not in unique_scores:
+                score_key = _score_identity(s)
+                existing = unique_scores.get(score_key)
+                if existing is None or s["pp"] > existing["pp"]:
                     s_meta = s.copy()
-                    s_meta['category'] = mod_cat
+                    s_meta["category"] = mod_cat
                     unique_scores[score_key] = s_meta
 
-    sorted_unique_scores = sorted(unique_scores.values(), key=lambda x: x.get('pp', 0), reverse=True)
+                ts = _parse_timestamp(s.get("ended_at") or s.get("date"))
+                if ts is not None:
+                    prev = activity_pool.get(score_key)
+                    if prev is None or ts > prev[0]:
+                        r_meta = s.copy()
+                        r_meta["category"] = mod_cat
+                        activity_pool[score_key] = (ts, r_meta)
+
+    sorted_unique_scores = sorted(
+        unique_scores.values(), key=lambda x: x.get("pp", 0), reverse=True
+    )
     overall_top_scores = sorted_unique_scores[:10]
-    # Sortér aktivitet efter PP (som en pseudo-indikator for relevans)
-    recent_activity = sorted(recent_activity, key=lambda x: x.get('pp', 0), reverse=True)[:8]
+
+    if activity_pool:
+        recent_activity = [
+            item[1]
+            for item in sorted(activity_pool.values(), key=lambda x: x[0], reverse=True)[:8]
+        ]
+        activity_is_dated = True
+    else:
+        # Fallback when datasets don't carry score timestamps yet
+        recent_activity = sorted_unique_scores[:8]
+        activity_is_dated = False
 
     return render_template(
-        'home.html', 
-        player_count=len(all_players), 
+        "home.html",
+        player_count=len(all_players),
         score_count=len(unique_scores),
         top_scores=overall_top_scores,
         recent_scores=recent_activity,
-        all_players=sorted(list(all_players))
+        activity_is_dated=activity_is_dated,
+        all_players=sorted(all_players, key=str.lower),
     )
 
+
 # --- LEADERBOARD SIDE ---
-@app.route('/leaderboard/<mod_filter>')
+@app.route("/leaderboard/<mod_filter>")
 def index(mod_filter="OVERALL"):
     mod_filter = mod_filter.upper()
     all_leaderboards, all_stats = load_combined_data()
-    
-    all_player_names = set()
-    for cat in all_leaderboards.values():
-        for s in cat:
-            if s.get('user'):
-                all_player_names.add(s['user'])
-    
+    all_player_names = _collect_all_players(all_leaderboards)
+
     scores = all_leaderboards.get(mod_filter, [])
     stats = all_stats.get(mod_filter, [])
-    search_query = request.args.get('q', '').strip().lower()
-    
-    if search_query:
-        filtered_scores = [s for s in scores if search_query in s.get('user', '').lower()]
+    search_query = request.args.get("q", "").strip()
+    search_lower = search_query.lower()
+
+    if search_lower:
+        filtered_scores = [
+            s
+            for s in scores
+            if search_lower in s.get("user", "").lower()
+            or search_lower in s.get("map", "").lower()
+        ]
     else:
         filtered_scores = scores[:100]
-    
+
     return render_template(
-        'index.html', 
-        scores=filtered_scores, 
-        stats=stats, 
+        "index.html",
+        scores=filtered_scores,
+        stats=stats,
         current_mod=mod_filter,
         search_query=search_query,
-        all_players=sorted(list(all_player_names))
+        all_players=all_player_names,
     )
 
+
 # --- SPILLER PROFIL SIDE ---
-@app.route('/player/<username>')
+@app.route("/player/<username>")
 def player_profile(username):
     all_leaderboards, _ = load_combined_data()
-    unique_player_scores = []
-    seen_combinations = set()
-    
-    for mod_cat, scores in all_leaderboards.items():
-        if mod_cat.upper() == 'OVERALL':
-            continue 
-            
-        for index, s in enumerate(scores):
-            current_user = s.get('user') or s.get('username') or ""
-            if current_user.lower() == username.lower():
-                score_id = f"{s.get('beatmap_id')}_{s.get('pp')}_{mod_cat}"
-                if score_id not in seen_combinations:
-                    s_meta = s.copy()
-                    s_meta['category'] = mod_cat
-                    s_meta['global_rank'] = index + 1
-                    unique_player_scores.append(s_meta)
-                    seen_combinations.add(score_id)
+    player_scores = []
+    seen_combinations = {}
+    unique_categories = set()
 
-    player_scores = sorted(unique_player_scores, key=lambda x: x.get('pp', 0), reverse=True)
-    return render_template('player.html', username=username, scores=player_scores)
+    for mod_cat, scores in all_leaderboards.items():
+        if mod_cat == "OVERALL":
+            continue
+
+        for s in scores:
+            current_user = s.get("user") or ""
+            if current_user.lower() == username.lower():
+                unique_categories.add(mod_cat)
+                key = (s.get("beatmap_id"), mod_cat)
+                existing = seen_combinations.get(key)
+                if existing is None or s["pp"] > existing["pp"]:
+                    s_meta = s.copy()
+                    s_meta["category"] = mod_cat
+                    s_meta["global_rank"] = s.get("rank", 0)
+                    seen_combinations[key] = s_meta
+
+    player_scores = sorted(
+        seen_combinations.values(), key=lambda x: x.get("pp", 0), reverse=True
+    )
+    first_place_count = sum(1 for s in player_scores if s.get("global_rank") == 1)
+    best_rank = min((s["global_rank"] for s in player_scores if s.get("global_rank")), default=None)
+    display_name = player_scores[0]["user"] if player_scores else username
+
+    return render_template(
+        "player.html",
+        username=display_name,
+        scores=player_scores,
+        category_count=len(unique_categories),
+        first_place_count=first_place_count,
+        best_rank=best_rank,
+    )
+
 
 # --- PROCES SIDE ---
-@app.route('/process')
+@app.route("/process")
 def process():
-    return render_template('process.html')
+    return render_template("process.html")
 
-if __name__ == '__main__':
-    # Debug mode er god til lokal udvikling
-    app.run(debug=True, host='0.0.0.0', port=5001)
+
+if __name__ == "__main__":
+    debug_mode = os.environ.get("FLASK_DEBUG", "").lower() in ("1", "true", "yes")
+    port = int(os.environ.get("PORT", 5001))
+    app.run(debug=debug_mode, host="0.0.0.0", port=port)

@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% block title %}{{ current_mod }} Leaderboard — osu! Specialist Bank{% endblock %}
 
 {% block content %}
     <a href="/" style="text-decoration: none; color: inherit;">
@@ -10,11 +11,10 @@
     <div class="stats-container">
         {% for player, count in stats %}
         <div class="stat-card">
-            {# Vi kan bruge en 'dominance' nøgle fra JSON eller lade den stå som nu #}
-            <h3>#{{ loop.index }} {{ t('Dominans') if t('Dominans') != 'Dominans' else 'Dominans' }}</h3>
-            <div class="stat-value">{{ count }} scores</div>
+            <h3>#{{ loop.index }} {{ t('dominance') }}</h3>
+            <div class="stat-value">{{ count }} {{ t('scores_label') }}</div>
             <div class="stat-player" style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px;">
-                <a href="/player/{{ player }}" class="stat-player-link" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
+                <a href="{{ url_for('player_profile', username=player) }}" class="stat-player-link" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
                     {{ player }}
                 </a>
             </div>
@@ -28,11 +28,11 @@
             ('OVERALL', 'OVERALL'), ('NM', 'NM'), ('HD', 'HD'), ('HR', 'HR'), ('DT', 'DT'), 
             ('HDHR', 'HDHR'), ('HDDT', 'HDDT'), ('HRDT', 'HRDT'), ('HDDTHR', '3-MOD'), 
             ('HDDTHRFL', '4-MOD'), ('EZ', 'EZ'), ('FL', 'FL'), ('EZFL', 'EZFL'), 
-            ('EZDT', 'EZDT'), ('FLDT', 'FLDT'), ('EZHDDT', 'EZHDDT'), ('EZFLDT', 'EZFLDT')
+            ('EZHD', 'EZHD'), ('EZDT', 'EZDT'), ('FLDT', 'FLDT'), ('EZHDDT', 'EZHDDT'), ('EZFLDT', 'EZFLDT')
         ] %}
 
         {% for mod_id, mod_name in mod_links %}
-        <a href="/leaderboard/{{ mod_id }}{% if search_query %}?q={{ search_query }}{% endif %}" 
+        <a href="{{ url_for('index', mod_filter=mod_id, q=search_query if search_query else None) }}" 
            class="{{ 'active-mod' if current_mod == mod_id }}">
             {{ mod_name }}
         </a>
@@ -40,13 +40,13 @@
     </div>
 
     <div style="margin: 20px 0;">
-        <form action="/leaderboard/{{ current_mod }}" method="GET" style="display: inline-block; position: relative;">
+        <form action="{{ url_for('index', mod_filter=current_mod) }}" method="GET" style="display: inline-block; position: relative;">
             <input type="text" 
                    name="q" 
                    list="player-list"
                    value="{{ search_query if search_query }}" 
                    placeholder="{{ t('search_player_placeholder') }}" 
-                   style="padding: 12px 20px; border-radius: 25px; border: 2px solid var(--osu-pink); background: #25252d; color: white; width: 300px; outline: none;"
+                   class="search-input-sm"
                    autocomplete="off">
             
             <datalist id="player-list">
@@ -64,7 +64,7 @@
     <table>
         <thead>
             <tr>
-                <th>{{ t('rank') if t('rank') != 'rank' else 'Rank' }}</th>
+                <th>{{ t('rank') }}</th>
                 <th style="text-align: left;">{{ t('player_header') }}</th>
                 <th>PP</th>
                 <th>{{ t('accuracy') }}</th>
@@ -79,22 +79,24 @@
                        rgba(26, 26, 34, 1) 0%, 
                        rgba(26, 26, 34, 0.8) 25%, 
                        rgba(26, 26, 34, 0.4) 100%), 
-                    url('https://assets.ppy.sh/beatmaps/{{ s.beatmapset_id if s.beatmapset_id else s.beatmap_id }}/covers/cover@2x.jpg');">
+                    url('https://assets.ppy.sh/beatmaps/{{ s.beatmapset_id if s.beatmapset_id else s.beatmap_id }}/covers/cover.jpg');">
                 
-                <td class="rank">#{{ loop.index }}</td>
+                <td class="rank">#{{ s.rank }}</td>
                 <td class="user">
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <img src="https://a.ppy.sh/{{ s.user_id }}" 
+                             loading="lazy"
                              style="width: 32px; height: 32px; border-radius: 4px; border: 1px solid #444;"
                              onerror="this.src='https://osu.ppy.sh/images/layout/avatar-guest.png';">
                         
                         {% if s.country %}
                         <img src="https://flagcdn.com/{{ s.country|lower }}.svg" 
+                             loading="lazy"
                              style="width: 20px; height: auto;" 
                              alt="{{ s.country }}">
                         {% endif %}
                         
-                        <a href="/player/{{ s.user }}">
+                        <a href="{{ url_for('player_profile', username=s.user) }}">
                             {{ s.user }}
                         </a>
                     </div>
@@ -106,18 +108,15 @@
                 
                 <td class="mods-container-cell">
                     <div class="mods-container">
-                        {% if s.mods and s.mods != "NM" %}
-                            {% for i in range(0, s.mods|length, 2) %}
-                                {% set mod = s.mods[i:i+2]|lower %}
-                                <img src="{{ url_for('static', filename='mods/' + mod + '.png') }}" 
+                        {% for token in get_mod_tokens(s.mods) %}
+                            {% if token.icon %}
+                                <img src="{{ url_for('static', filename='mods/' + token.icon) }}" 
                                      class="mod-icon" 
-                                     alt="{{ mod }}">
-                            {% endfor %}
-                        {% else %}
-                            <img src="{{ url_for('static', filename='mods/nomod.png') }}" 
-                                 class="mod-icon" 
-                                 alt="NM">
-                        {% endif %}
+                                     alt="{{ token.code }}">
+                            {% else %}
+                                <span class="mod-badge">{{ token.code }}</span>
+                            {% endif %}
+                        {% endfor %}
                     </div>
                 </td>
 

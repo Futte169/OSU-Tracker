@@ -20,7 +20,7 @@
     <div style="text-align: center; margin-bottom: 60px;">
         <form id="searchForm" onsubmit="handleSearch(event)" style="display: inline-block; position: relative;">
             <input type="text" id="playerSearch" list="player-list" placeholder="{{ t('search_placeholder') }}" 
-                   style="padding: 15px 25px; border-radius: 30px; border: 2px solid var(--osu-pink); background: #25252d; color: white; width: 400px; font-size: 1.1em; outline: none;"
+                   class="search-input-lg"
                    autocomplete="off">
             <datalist id="player-list">
                 {% for name in all_players %}<option value="{{ name }}">{% endfor %}
@@ -32,18 +32,18 @@
     <div style="margin-bottom: 60px;">
         <h2 style="text-align: center; margin-bottom: 30px;">{{ t('choose_leaderboard') }}</h2>
         <div class="menu" style="justify-content: center; flex-wrap: wrap; gap: 10px;">
-            {% set main_mods = ['OVERALL', 'NM', 'HD', 'HR', 'DT', 'EZ', 'FL', 'HDDT', 'HDHR', 'HDDTHR'] %}
+            {% set main_mods = ['OVERALL', 'NM', 'HD', 'HR', 'DT', 'EZ', 'FL', 'HDDT', 'HDHR', 'HRDT', 'HDDTHR', 'EZHD', 'EZDT', 'EZHDDT'] %}
             {% for m in main_mods %}
-                <a href="/leaderboard/{{ m }}" style="padding: 15px 25px;">{{ m }}</a>
+                <a href="{{ url_for('index', mod_filter=m) }}" style="padding: 15px 25px;">{{ m }}</a>
             {% endfor %}
-            <a href="/process" style="padding: 15px 25px; border: 1px solid var(--osu-pink); background: rgba(255, 102, 170, 0.1);">{{ t('our_process') }}</a>
+            <a href="{{ url_for('process') }}" style="padding: 15px 25px; border: 1px solid var(--osu-pink); background: rgba(255, 102, 170, 0.1);">{{ t('our_process') }}</a>
         </div>
     </div>
 
     <div style="margin-bottom: 60px;">
         <h2 style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-align: left;">
             <span class="live-indicator"></span>
-            {{ t('recent_activity') }}
+            {{ t('recent_activity') if activity_is_dated else t('top_highlights') }}
         </h2>
         <div style="background: rgba(26, 26, 34, 0.6); border: 1px solid #333; border-radius: 15px; padding: 10px; max-height: 350px; overflow-y: auto;">
             {% for s in recent_scores %}
@@ -51,21 +51,21 @@
                 <div style="display: flex; align-items: center; gap: 15px;">
                     <div style="width: 30px; display: flex; justify-content: center; flex-shrink: 0;">
                         <img src="https://a.ppy.sh/{{ s.user_id }}" 
+                             loading="lazy"
                              style="width: 30px; height: 30px; border-radius: 4px; border: 1px solid #444;"
                              onerror="this.src='https://osu.ppy.sh/images/layout/avatar-guest.png';">
                     </div>
                     <div class="mods-container" style="min-width: 60px;">
                         {% set display_mods = s.mods if s.mods else s.category %}
-                        {% if display_mods and display_mods not in ["OVERALL", "NM"] %}
-                            {% for i in range(0, display_mods|length, 2) %}
-                                {% set mod = display_mods[i:i+2]|lower %}
-                                <img src="{{ url_for('static', filename='mods/' + mod + '.png') }}" class="mod-icon" alt="{{ mod }}">
-                            {% endfor %}
-                        {% else %}
-                            <img src="{{ url_for('static', filename='mods/nomod.png') }}" class="mod-icon" alt="NM">
-                        {% endif %}
+                        {% for token in get_mod_tokens(display_mods) %}
+                            {% if token.icon %}
+                                <img src="{{ url_for('static', filename='mods/' + token.icon) }}" class="mod-icon" alt="{{ token.code }}">
+                            {% else %}
+                                <span class="mod-badge">{{ token.code }}</span>
+                            {% endif %}
+                        {% endfor %}
                     </div>
-                    <a href="/player/{{ s.user }}" style="color: var(--osu-pink); font-weight: bold; text-decoration: none;">{{ s.user }}</a>
+                    <a href="{{ url_for('player_profile', username=s.user) }}" style="color: var(--osu-pink); font-weight: bold; text-decoration: none;">{{ s.user }}</a>
                     <span class="activity-text" style="color: #eee;">{{ t('set_score_msg') }} 
                         <a href="https://osu.ppy.sh/b/{{ s.beatmap_id }}" target="_blank" style="color: #66ccff; text-decoration: none;">
                             {{ s.map[:50] }}{% if s.map|length > 50 %}...{% endif %}
@@ -73,7 +73,7 @@
                     </span>
                 </div>
                 <div style="text-align: right;">
-                    <span style="color: #00ff88; font-family: monospace; font-weight: bold;">+{{ "%.2f"|format(s.pp) }}pp</span>
+                    <span style="color: #00ff88; font-family: monospace; font-weight: bold;">{{ "%.2f"|format(s.pp) }}pp</span>
                 </div>
             </div>
             {% endfor %}
@@ -96,29 +96,29 @@
                 style="background-image: linear-gradient(to right, 
                        rgba(26, 26, 34, 1) 0%, 
                        rgba(26, 26, 34, 0.4) 100%), 
-                    url('https://assets.ppy.sh/beatmaps/{{ s.beatmapset_id if s.beatmapset_id else s.beatmap_id }}/covers/cover@2x.jpg');">
+                    url('https://assets.ppy.sh/beatmaps/{{ s.beatmapset_id if s.beatmapset_id else s.beatmap_id }}/covers/cover.jpg');">
                 <td class="pp" style="font-weight: bold; padding: 15px 10px; text-align: left;">{{ "%.2f"|format(s.pp) }}</td>
                 <td class="user" style="padding: 15px 10px; text-align: left;">
                     <div style="display: flex; align-items: center; gap: 12px;">
                         <div style="width: 30px; display: flex; justify-content: center; flex-shrink: 0;">
                             <img src="https://a.ppy.sh/{{ s.user_id }}" 
+                                 loading="lazy"
                                  style="width: 30px; height: 30px; border-radius: 4px; object-fit: cover;"
                                  onerror="this.src='https://osu.ppy.sh/images/layout/avatar-guest.png';">
                         </div>
-                        <a href="/player/{{ s.user }}" style="text-decoration: none; color: white; font-weight: 500;">{{ s.user }}</a>
+                        <a href="{{ url_for('player_profile', username=s.user) }}" style="text-decoration: none; color: white; font-weight: 500;">{{ s.user }}</a>
                     </div>
                 </td>
                 <td class="mods-container-cell" style="padding: 15px 10px;">
                     <div class="mods-container" style="justify-content: center; display: flex; gap: 4px;"> 
                         {% set display_mods = s.mods if s.mods else s.category %}
-                        {% if display_mods and display_mods not in ["OVERALL", "NM"] %}
-                            {% for i in range(0, display_mods|length, 2) %}
-                                {% set mod = display_mods[i:i+2]|lower %}
-                                <img src="{{ url_for('static', filename='mods/' + mod + '.png') }}" class="mod-icon" style="height: 20px;" alt="{{ mod }}">
-                            {% endfor %}
-                        {% else %}
-                            <img src="{{ url_for('static', filename='mods/nomod.png') }}" class="mod-icon" style="height: 20px;" alt="NM">
-                        {% endif %}
+                        {% for token in get_mod_tokens(display_mods) %}
+                            {% if token.icon %}
+                                <img src="{{ url_for('static', filename='mods/' + token.icon) }}" class="mod-icon" style="height: 20px; width: auto;" alt="{{ token.code }}">
+                            {% else %}
+                                <span class="mod-badge">{{ token.code }}</span>
+                            {% endif %}
+                        {% endfor %}
                     </div>
                 </td>
                 <td class="map" style="padding: 15px 10px; text-align: left;">
@@ -141,7 +141,7 @@
         const playerNames = Array.from(options).map(opt => opt.value.toLowerCase());
 
         if (playerNames.includes(query.toLowerCase())) {
-            window.location.href = '/player/' + query;
+            window.location.href = '/player/' + encodeURIComponent(query);
         } else {
             window.location.href = '/leaderboard/OVERALL?q=' + encodeURIComponent(query);
         }
