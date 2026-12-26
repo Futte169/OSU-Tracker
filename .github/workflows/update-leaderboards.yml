@@ -2,8 +2,8 @@ name: Update OSU Leaderboards
 
 on:
   schedule:
-    # Daily at 04:00 UTC
-    - cron: "0 4 * * *"
+    # Twice daily at 04:00 and 16:00 UTC
+    - cron: "0 4,16 * * *"
   workflow_dispatch:
     inputs:
       profile:
