@@ -3535,6 +3535,19 @@
                 "ended_at": "2026-12-22T11:56:16Z"
             },
             {
+                "pp": 1237.63,
+                "user": "Abyssal",
+                "user_id": 5527745,
+                "osu_score_id": 8162881790,
+                "country": "EE",
+                "map": "BPM210 no Shanghai Alice ( Instrumental ) [BPM210 GATEKEEPER]",
+                "beatmap_id": 6029649,
+                "beatmapset_id": 2660008,
+                "mods": "HR",
+                "acc": 99.57,
+                "ended_at": "2026-12-27T15:45:11Z"
+            },
+            {
                 "pp": 1225.84,
                 "user": "Saiyku",
                 "user_id": 13767572,
@@ -4179,18 +4192,6 @@
                 "mods": "HR",
                 "acc": 99.91,
                 "ended_at": "2026-02-14T01:00:16Z"
-            },
-            {
-                "pp": 1063.06,
-                "user": "Abyssal",
-                "user_id": 5527745,
-                "country": "EE",
-                "map": "BPM210 no Shanghai Alice ( Instrumental ) [BPM210 GATEKEEPER]",
-                "beatmap_id": 6029649,
-                "beatmapset_id": 2660008,
-                "mods": "HR",
-                "acc": 98.98,
-                "ended_at": "2026-12-13T20:07:00Z"
             },
             {
                 "pp": 1062.26,
@@ -5542,6 +5543,19 @@
                 "acc": 97.17
             },
             {
+                "pp": 1331.37,
+                "user": "Ivaxa",
+                "user_id": 15406985,
+                "osu_score_id": 8163447221,
+                "country": "PL",
+                "map": "BPM210 no Shanghai Alice ( Instrumental ) [BPM210 GATEKEEPER]",
+                "beatmap_id": 6029649,
+                "beatmapset_id": 2660008,
+                "mods": "DT",
+                "acc": 93.52,
+                "ended_at": "2026-12-27T17:21:29Z"
+            },
+            {
                 "pp": 1331.1,
                 "user": "toro-019",
                 "user_id": 14715160,
@@ -5791,17 +5805,6 @@
                 "mods": "DT",
                 "acc": 98.41,
                 "ended_at": "2026-04-26T20:06:16Z"
-            },
-            {
-                "pp": 1282.92,
-                "user": "sytho",
-                "user_id": 4175698,
-                "country": "US",
-                "map": "Aragami (Short Ver.) [sytho's Extra]",
-                "beatmap_id": 4934522,
-                "beatmapset_id": 2196253,
-                "mods": "NC",
-                "acc": 97.07
             }
         ],
         "HDHR": [
@@ -11675,12 +11678,12 @@
                 33
             ],
             [
-                "NINERIK",
-                13
+                "cryshina",
+                16
             ],
             [
                 "Ivaxa",
-                11
+                14
             ]
         ],
         "NM": [
@@ -11714,7 +11717,7 @@
         "HR": [
             [
                 "saiyku",
-                21
+                22
             ],
             [
                 "[Karcher]",
@@ -11727,16 +11730,16 @@
         ],
         "DT": [
             [
-                "sytho",
+                "toro-019",
+                27
+            ],
+            [
+                "FiIippu",
                 18
             ],
             [
-                "toro-019",
-                15
-            ],
-            [
-                "Ivaxa",
-                12
+                "sytho",
+                17
             ]
         ],
         "HDHR": [
@@ -11764,21 +11767,21 @@
             ],
             [
                 "Accolibed",
-                11
+                12
             ]
         ],
         "HRDT": [
             [
                 "cryshina",
-                34
-            ],
-            [
-                "toro-019",
-                24
+                58
             ],
             [
                 "freezes",
                 6
+            ],
+            [
+                "-bouingue",
+                5
             ]
         ],
         "HDDTHR": [
@@ -11788,11 +11791,11 @@
             ],
             [
                 "FiIippu",
-                10
+                14
             ],
             [
                 "Accolibed",
-                9
+                11
             ]
         ],
         "HDDTHRFL": [
@@ -11826,11 +11829,7 @@
         "FL": [
             [
                 "woojungx4",
-                2
-            ],
-            [
-                "lowskilluser",
-                1
+                3
             ],
             [
                 "Bonk",
