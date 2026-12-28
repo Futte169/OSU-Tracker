@@ -482,6 +482,19 @@
                 "ended_at": "2026-03-30T17:12:57Z"
             },
             {
+                "pp": 1639.8,
+                "user": "Ivaxa",
+                "user_id": 15406985,
+                "osu_score_id": 8164969117,
+                "country": "PL",
+                "map": "Flashback (feat. Strawberry Hospital) [shoyeu's Extreme]",
+                "beatmap_id": 5803647,
+                "beatmapset_id": 2577237,
+                "mods": "HDHRDT",
+                "acc": 92.68,
+                "ended_at": "2026-12-27T21:45:53Z"
+            },
+            {
                 "pp": 1637.71,
                 "user": "milosz",
                 "user_id": 13108233,
@@ -915,6 +928,19 @@
                 "ended_at": "2026-01-24T18:47:13Z"
             },
             {
+                "pp": 1569.59,
+                "user": "cryshina",
+                "user_id": 14715160,
+                "osu_score_id": 8167250505,
+                "country": "RU",
+                "map": "Flashback (feat. Strawberry Hospital) [Zabrid's Extreme]",
+                "beatmap_id": 5803650,
+                "beatmapset_id": 2577237,
+                "mods": "HRDT",
+                "acc": 94.24,
+                "ended_at": "2026-12-28T07:34:11Z"
+            },
+            {
                 "pp": 1568.76,
                 "user": "NINERIK",
                 "user_id": 10549880,
@@ -1017,18 +1043,6 @@
                 "acc": 96.73
             },
             {
-                "pp": 1551.03,
-                "user": "Ivaxa",
-                "user_id": 15406985,
-                "country": "PL",
-                "map": "Flashback (feat. Strawberry Hospital) [shoyeu's Extreme]",
-                "beatmap_id": 5803647,
-                "beatmapset_id": 2577237,
-                "mods": "DT",
-                "acc": 96.65,
-                "ended_at": "2026-12-24T21:41:54Z"
-            },
-            {
                 "pp": 1550.77,
                 "user": "Accolibed",
                 "user_id": 9269034,
@@ -1128,17 +1142,6 @@
                 "beatmapset_id": 2280680,
                 "mods": "DT",
                 "acc": 89.93
-            },
-            {
-                "pp": 1539.07,
-                "user": "FiIippu",
-                "user_id": 15406985,
-                "country": "PL",
-                "map": "Shinbatsu o Tadori Kyoukotsu ni Itaru [Extreme]",
-                "beatmap_id": 2039543,
-                "beatmapset_id": 482382,
-                "mods": "HDDT",
-                "acc": 92.06
             }
         ],
         "NM": [
@@ -3523,6 +3526,19 @@
                 "ended_at": "2026-08-25T04:03:21Z"
             },
             {
+                "pp": 1248.04,
+                "user": "bunnylikemoney",
+                "user_id": 14215850,
+                "osu_score_id": 8164592239,
+                "country": "US",
+                "map": "BPM210 no Shanghai Alice ( Instrumental ) [BPM210 GATEKEEPER]",
+                "beatmap_id": 6029649,
+                "beatmapset_id": 2660008,
+                "mods": "HR",
+                "acc": 99.74,
+                "ended_at": "2026-12-27T20:37:24Z"
+            },
+            {
                 "pp": 1237.63,
                 "user": "NaPiii_",
                 "user_id": 9849451,
@@ -3773,18 +3789,6 @@
                 "mods": "HR",
                 "acc": 99.59,
                 "ended_at": "2025-11-28T11:27:52Z"
-            },
-            {
-                "pp": 1119.91,
-                "user": "bunnylikemoney",
-                "user_id": 14215850,
-                "country": "US",
-                "map": "BPM210 no Shanghai Alice ( Instrumental ) [BPM210 GATEKEEPER]",
-                "beatmap_id": 6029649,
-                "beatmapset_id": 2660008,
-                "mods": "HR",
-                "acc": 99.06,
-                "ended_at": "2026-12-11T21:33:11Z"
             },
             {
                 "pp": 1117.1,
@@ -8225,6 +8229,19 @@
                 "acc": 96.2
             },
             {
+                "pp": 1569.59,
+                "user": "cryshina",
+                "user_id": 14715160,
+                "osu_score_id": 8167250505,
+                "country": "RU",
+                "map": "Flashback (feat. Strawberry Hospital) [Zabrid's Extreme]",
+                "beatmap_id": 5803650,
+                "beatmapset_id": 2577237,
+                "mods": "HRDT",
+                "acc": 94.24,
+                "ended_at": "2026-12-28T07:34:11Z"
+            },
+            {
                 "pp": 1542.59,
                 "user": "toro-019",
                 "user_id": 14715160,
@@ -8303,6 +8320,19 @@
                 "mods": "HRDT",
                 "acc": 98.94,
                 "ended_at": "2026-05-25T16:44:04Z"
+            },
+            {
+                "pp": 1444.94,
+                "user": "cryshina",
+                "user_id": 14715160,
+                "osu_score_id": 8167313702,
+                "country": "RU",
+                "map": "BPM210 no Shanghai Alice ( Instrumental ) [BPM210 MAAADBOT'S EXTREME]",
+                "beatmap_id": 6023375,
+                "beatmapset_id": 2660008,
+                "mods": "HRDT",
+                "acc": 95.2,
+                "ended_at": "2026-12-28T07:53:38Z"
             },
             {
                 "pp": 1441.25,
@@ -9252,28 +9282,6 @@
                 "mods": "HRDT",
                 "acc": 97.52,
                 "ended_at": "2026-10-07T21:18:44Z"
-            },
-            {
-                "pp": 994.94,
-                "user": "El Merami",
-                "user_id": 12834269,
-                "country": "MX",
-                "map": "Pure Ruby (Game Ver.) [Extra]",
-                "beatmap_id": 4602784,
-                "beatmapset_id": 2179269,
-                "mods": "HRNC",
-                "acc": 96.58
-            },
-            {
-                "pp": 991.89,
-                "user": "aimslop",
-                "user_id": 14295105,
-                "country": "DE",
-                "map": "Sidetracked Day [evth's Inside Extreme]",
-                "beatmap_id": 4667123,
-                "beatmapset_id": 2191876,
-                "mods": "HRDT",
-                "acc": 87.47
             }
         ],
         "HDDTHR": [
@@ -9333,6 +9341,19 @@
                 "mods": "HDHRDT",
                 "acc": 97.46,
                 "ended_at": "2026-07-06T20:29:07Z"
+            },
+            {
+                "pp": 1639.8,
+                "user": "Ivaxa",
+                "user_id": 15406985,
+                "osu_score_id": 8164969117,
+                "country": "PL",
+                "map": "Flashback (feat. Strawberry Hospital) [shoyeu's Extreme]",
+                "beatmap_id": 5803647,
+                "beatmapset_id": 2577237,
+                "mods": "HDHRDT",
+                "acc": 92.68,
+                "ended_at": "2026-12-27T21:45:53Z"
             },
             {
                 "pp": 1636.27,
@@ -10402,17 +10423,6 @@
                 "beatmapset_id": 2285243,
                 "mods": "HDHRDT",
                 "acc": 98.53
-            },
-            {
-                "pp": 1255.76,
-                "user": "FiIippu",
-                "user_id": 15406985,
-                "country": "PL",
-                "map": "Unstoppable [Tylerderp's Extreme]",
-                "beatmap_id": 4883762,
-                "beatmapset_id": 2288607,
-                "mods": "HDHRDT",
-                "acc": 99.4
             }
         ],
         "HDDTHRFL": [
@@ -11525,6 +11535,19 @@
                 "ended_at": "2026-04-05T23:53:56Z"
             },
             {
+                "pp": 671.54,
+                "user": "badeu",
+                "user_id": 1473890,
+                "osu_score_id": 5109890096,
+                "country": "RO",
+                "map": "Suicide Parade [Sakase]",
+                "beatmap_id": 1785659,
+                "beatmapset_id": 854503,
+                "mods": "EZ",
+                "acc": 98.25,
+                "ended_at": "2026-12-28T03:42:29Z"
+            },
+            {
                 "pp": 669.2,
                 "user": "badeu",
                 "user_id": 1473890,
@@ -11679,11 +11702,11 @@
             ],
             [
                 "cryshina",
-                16
+                17
             ],
             [
                 "Ivaxa",
-                14
+                13
             ]
         ],
         "NM": [
@@ -11773,7 +11796,7 @@
         "HRDT": [
             [
                 "cryshina",
-                58
+                60
             ],
             [
                 "freezes",
@@ -11790,7 +11813,7 @@
                 38
             ],
             [
-                "FiIippu",
+                "Ivaxa",
                 14
             ],
             [
@@ -11815,7 +11838,7 @@
         "EZ": [
             [
                 "badeu",
-                17
+                18
             ],
             [
                 "TheMagicAnimals",
