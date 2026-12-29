@@ -182,6 +182,19 @@
                 "ended_at": "2026-08-08T14:52:59Z"
             },
             {
+                "pp": 671.54,
+                "user": "badeu",
+                "user_id": 1473890,
+                "osu_score_id": 5109890096,
+                "country": "RO",
+                "map": "Suicide Parade [Sakase]",
+                "beatmap_id": 1785659,
+                "beatmapset_id": 854503,
+                "mods": "EZ",
+                "acc": 98.25,
+                "ended_at": "2026-12-28T03:42:29Z"
+            },
+            {
                 "pp": 669.2,
                 "user": "badeu",
                 "user_id": 1473890,
@@ -1224,19 +1237,6 @@
                 "mods": "EZ",
                 "acc": 99.58,
                 "ended_at": "2026-03-04T21:16:35Z"
-            },
-            {
-                "pp": 515.67,
-                "user": "Siffrin",
-                "user_id": 13609867,
-                "osu_score_id": 5081463284,
-                "country": "US",
-                "map": "Sakura no Zenya (Nightcore Mix) [Mutual Promise]",
-                "beatmap_id": 5500905,
-                "beatmapset_id": 2500628,
-                "mods": "EZ",
-                "acc": 99.79,
-                "ended_at": "2026-09-26T20:47:54Z"
             }
         ],
         "FL": [
@@ -1739,6 +1739,19 @@
                 "mods": "EZDT",
                 "acc": 99.58,
                 "ended_at": "2025-03-04T08:41:42Z"
+            },
+            {
+                "pp": 972.63,
+                "user": "TTv_UFO",
+                "user_id": 14676719,
+                "osu_score_id": 8166438486,
+                "country": "US",
+                "map": "Zetsubou plantation (Cut Ver.) [PikA's Extra]",
+                "beatmap_id": 4793476,
+                "beatmapset_id": 2250663,
+                "mods": "EZDT",
+                "acc": 99.46,
+                "ended_at": "2026-12-28T03:35:09Z"
             },
             {
                 "pp": 972.0,
@@ -2461,6 +2474,19 @@
                 "ended_at": "2026-06-25T06:21:14Z"
             },
             {
+                "pp": 849.24,
+                "user": "TTv_UFO",
+                "user_id": 14676719,
+                "osu_score_id": 8172800984,
+                "country": "US",
+                "map": "Super Driver [1-2 JUMP!!]",
+                "beatmap_id": 1690353,
+                "beatmapset_id": 805224,
+                "mods": "EZDT",
+                "acc": 99.79,
+                "ended_at": "2026-12-29T02:10:15Z"
+            },
+            {
                 "pp": 849.16,
                 "user": "saraune",
                 "user_id": 10354591,
@@ -2689,6 +2715,19 @@
                 "ended_at": "2026-10-03T09:31:42Z"
             },
             {
+                "pp": 824.3,
+                "user": "TTv_UFO",
+                "user_id": 14676719,
+                "osu_score_id": 8172700860,
+                "country": "US",
+                "map": "Sunset of Seven Suns [PikA's Flower]",
+                "beatmap_id": 5748154,
+                "beatmapset_id": 2575708,
+                "mods": "EZDT",
+                "acc": 99.32,
+                "ended_at": "2026-12-29T01:44:51Z"
+            },
+            {
                 "pp": 823.88,
                 "user": "saraune",
                 "user_id": 10354591,
@@ -2783,42 +2822,6 @@
                 "mods": "EZDT",
                 "acc": 93.76,
                 "ended_at": "2025-02-17T21:02:33Z"
-            },
-            {
-                "pp": 815.84,
-                "user": "Ekoro",
-                "user_id": 284905,
-                "country": "FR",
-                "map": "Hello!My World!! [Sotarks' Melancholy]",
-                "beatmap_id": 1413113,
-                "beatmapset_id": 657341,
-                "mods": "EZDT",
-                "acc": 98.26,
-                "ended_at": "2026-10-15T22:35:32Z"
-            },
-            {
-                "pp": 815.22,
-                "user": "onetabby",
-                "user_id": 9508109,
-                "country": "US",
-                "map": "Eu Li Na Biblia (Sped Up & Cut Ver.) [Extra]",
-                "beatmap_id": 5238430,
-                "beatmapset_id": 2411374,
-                "mods": "EZDT",
-                "acc": 99.82,
-                "ended_at": "2025-12-15T03:51:36Z"
-            },
-            {
-                "pp": 814.46,
-                "user": "TTv_UFO",
-                "user_id": 14676719,
-                "country": "US",
-                "map": "Bokura dake no Shudaika [Forbidden Flame]",
-                "beatmap_id": 3994410,
-                "beatmapset_id": 1933176,
-                "mods": "EZDT",
-                "acc": 99.75,
-                "ended_at": "2026-09-12T16:46:17Z"
             }
         ],
         "EZHD": [
@@ -5396,7 +5399,7 @@
             ],
             [
                 "badeu",
-                16
+                17
             ],
             [
                 "-GN",
@@ -5438,11 +5441,11 @@
             ],
             [
                 "TTv_UFO",
-                33
+                35
             ],
             [
                 "onetabby",
-                8
+                7
             ]
         ],
         "EZHD": [
