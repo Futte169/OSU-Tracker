@@ -522,6 +522,19 @@
                 "ended_at": "2026-10-12T02:36:31Z"
             },
             {
+                "pp": 582.04,
+                "user": "SnuffBait",
+                "user_id": 38918795,
+                "osu_score_id": 7930114007,
+                "country": "NL",
+                "map": "quaver [Crescendo]",
+                "beatmap_id": 915210,
+                "beatmapset_id": 423527,
+                "mods": "EZ",
+                "acc": 99.69,
+                "ended_at": "2026-11-20T23:43:32Z"
+            },
+            {
                 "pp": 575.18,
                 "user": "TeRiRi",
                 "user_id": 2142966,
@@ -571,6 +584,19 @@
                 "mods": "EZ",
                 "acc": 99.12,
                 "ended_at": "2023-12-13T18:50:20Z"
+            },
+            {
+                "pp": 562.08,
+                "user": "melodyy",
+                "user_id": 23498798,
+                "osu_score_id": 8128510500,
+                "country": "GB",
+                "map": "Arcadia (Short Ver.) [Impossible]",
+                "beatmap_id": 4848181,
+                "beatmapset_id": 2274395,
+                "mods": "EZ",
+                "acc": 98.72,
+                "ended_at": "2026-12-22T12:34:55Z"
             },
             {
                 "pp": 561.68,
@@ -736,6 +762,19 @@
                 "ended_at": "2026-08-25T15:58:47Z"
             },
             {
+                "pp": 546.49,
+                "user": "kefn",
+                "user_id": 3089026,
+                "osu_score_id": 5053984502,
+                "country": "US",
+                "map": "quaver [Crescendo]",
+                "beatmap_id": 915210,
+                "beatmapset_id": 423527,
+                "mods": "EZ",
+                "acc": 99.43,
+                "ended_at": "2026-07-19T05:32:46Z"
+            },
+            {
                 "pp": 544.34,
                 "user": "TheMagicAnimals",
                 "user_id": 17274052,
@@ -797,6 +836,19 @@
                 "ended_at": "2023-10-13T07:46:12Z"
             },
             {
+                "pp": 538.02,
+                "user": "SnuffBait",
+                "user_id": 38918795,
+                "osu_score_id": 7792469040,
+                "country": "NL",
+                "map": "Da Nu Nuttah [Extra]",
+                "beatmap_id": 4391591,
+                "beatmapset_id": 2094442,
+                "mods": "EZ",
+                "acc": 99.32,
+                "ended_at": "2026-10-29T17:30:01Z"
+            },
+            {
                 "pp": 537.89,
                 "user": "Gambler",
                 "user_id": 11415230,
@@ -845,6 +897,19 @@
                 "mods": "EZ",
                 "acc": 99.58,
                 "ended_at": "2026-02-28T17:20:27Z"
+            },
+            {
+                "pp": 537.07,
+                "user": "SnuffBait",
+                "user_id": 38918795,
+                "osu_score_id": 7904723881,
+                "country": "NL",
+                "map": "To The Terminus [Skystar's Extra]",
+                "beatmap_id": 628755,
+                "beatmapset_id": 277481,
+                "mods": "EZ",
+                "acc": 99.88,
+                "ended_at": "2026-11-16T19:02:20Z"
             },
             {
                 "pp": 535.28,
@@ -907,6 +972,19 @@
                 "ended_at": "2026-10-11T05:41:45Z"
             },
             {
+                "pp": 531.26,
+                "user": "CSTVN",
+                "user_id": 5207790,
+                "osu_score_id": 5017997453,
+                "country": "US",
+                "map": "quaver [Crescendo]",
+                "beatmap_id": 915210,
+                "beatmapset_id": 423527,
+                "mods": "EZ",
+                "acc": 99.74,
+                "ended_at": "2026-04-29T19:24:37Z"
+            },
+            {
                 "pp": 530.0,
                 "user": "Piemanray314",
                 "user_id": 14180303,
@@ -918,6 +996,32 @@
                 "mods": "EZ",
                 "acc": 100.0,
                 "ended_at": "2026-10-10T01:19:04Z"
+            },
+            {
+                "pp": 530.0,
+                "user": "antimarker",
+                "user_id": 32384156,
+                "osu_score_id": 4964566857,
+                "country": "NO",
+                "map": "American Girls (Juztan Remix) [Mekadon's American Girl Fantasy]",
+                "beatmap_id": 5091768,
+                "beatmapset_id": 2352698,
+                "mods": "EZ",
+                "acc": 100.0,
+                "ended_at": "2026-01-04T19:31:12Z"
+            },
+            {
+                "pp": 529.87,
+                "user": "kefn",
+                "user_id": 3089026,
+                "osu_score_id": 5053464384,
+                "country": "US",
+                "map": "Shirayuki [Saitei]",
+                "beatmap_id": 1554602,
+                "beatmapset_id": 493305,
+                "mods": "EZ",
+                "acc": 99.46,
+                "ended_at": "2026-07-18T00:16:52Z"
             },
             {
                 "pp": 529.06,
@@ -982,6 +1086,58 @@
                 "ended_at": "2026-10-22T15:36:15Z"
             },
             {
+                "pp": 524.37,
+                "user": "antimarker",
+                "user_id": 32384156,
+                "osu_score_id": 7722388558,
+                "country": "NO",
+                "map": "Bam Bam [Dom vs. Ciyus Miapah : Rastafara Trip Flavor]",
+                "beatmap_id": 4224032,
+                "beatmapset_id": 2027182,
+                "mods": "EZ",
+                "acc": 98.74,
+                "ended_at": "2026-10-18T17:21:46Z"
+            },
+            {
+                "pp": 523.53,
+                "user": "VonaAteSandwich",
+                "user_id": 16161318,
+                "osu_score_id": 4974497024,
+                "country": "US",
+                "map": "quaver [Crescendo]",
+                "beatmap_id": 915210,
+                "beatmapset_id": 423527,
+                "mods": "EZ",
+                "acc": 99.46,
+                "ended_at": "2026-01-26T15:44:56Z"
+            },
+            {
+                "pp": 522.11,
+                "user": "SnuffBait",
+                "user_id": 38918795,
+                "osu_score_id": 7794307088,
+                "country": "NL",
+                "map": "Wizard's Tower [Occultist]",
+                "beatmap_id": 2231702,
+                "beatmapset_id": 1064248,
+                "mods": "EZ",
+                "acc": 100.0,
+                "ended_at": "2026-10-29T22:55:04Z"
+            },
+            {
+                "pp": 519.99,
+                "user": "SnuffBait",
+                "user_id": 38918795,
+                "osu_score_id": 8104738888,
+                "country": "NL",
+                "map": "Zetsubou plantation (Cut Ver.) [Despair]",
+                "beatmap_id": 4786514,
+                "beatmapset_id": 2250663,
+                "mods": "EZ",
+                "acc": 99.24,
+                "ended_at": "2026-12-18T19:31:58Z"
+            },
+            {
                 "pp": 519.71,
                 "user": "-GN",
                 "user_id": 895581,
@@ -1017,6 +1173,32 @@
                 "mods": "EZ",
                 "acc": 99.02,
                 "ended_at": "2026-04-20T18:16:39Z"
+            },
+            {
+                "pp": 517.32,
+                "user": "SnuffBait",
+                "user_id": 38918795,
+                "osu_score_id": 8111937294,
+                "country": "NL",
+                "map": "Eu Li Na Biblia (Sped Up & Cut Ver.) [Grite, grite, grite]",
+                "beatmap_id": 5237493,
+                "beatmapset_id": 2411374,
+                "mods": "EZ",
+                "acc": 98.74,
+                "ended_at": "2026-12-19T20:28:17Z"
+            },
+            {
+                "pp": 517.09,
+                "user": "Lightningfox",
+                "user_id": 15701343,
+                "osu_score_id": 4855202569,
+                "country": "SE",
+                "map": "Little*Summer Party [Settia's Nya~n]",
+                "beatmap_id": 5090215,
+                "beatmapset_id": 2361582,
+                "mods": "EZ",
+                "acc": 99.73,
+                "ended_at": "2025-06-15T22:17:04Z"
             },
             {
                 "pp": 516.12,
@@ -1055,184 +1237,6 @@
                 "mods": "EZ",
                 "acc": 99.79,
                 "ended_at": "2026-09-26T20:47:54Z"
-            },
-            {
-                "pp": 513.55,
-                "user": "Maxe191",
-                "user_id": 2184751,
-                "osu_score_id": 4107165027,
-                "country": "DE",
-                "map": "Rainbow Dash Likes Girls (Stay Gay Pony Girl) [Holy Shit! It's Rainbow Dash!!]",
-                "beatmap_id": 172662,
-                "beatmapset_id": 57255,
-                "mods": "EZ",
-                "acc": 98.38,
-                "ended_at": "2022-03-24T15:27:41Z"
-            },
-            {
-                "pp": 512.29,
-                "user": "noncicredo32",
-                "user_id": 20651497,
-                "osu_score_id": 7934225063,
-                "country": "IT",
-                "map": "Toumei Elegy [Skystar's Tragic Love Extra]",
-                "beatmap_id": 790048,
-                "beatmapset_id": 219380,
-                "mods": "EZ",
-                "acc": 99.81,
-                "ended_at": "2026-11-21T15:34:05Z"
-            },
-            {
-                "pp": 512.02,
-                "user": "Maxe191",
-                "user_id": 2184751,
-                "osu_score_id": 4989314322,
-                "country": "DE",
-                "map": "subconsciousness [KILL]",
-                "beatmap_id": 730865,
-                "beatmapset_id": 151945,
-                "mods": "EZ",
-                "acc": 100.0,
-                "ended_at": "2026-02-26T16:24:03Z"
-            },
-            {
-                "pp": 511.72,
-                "user": "Gambler",
-                "user_id": 11415230,
-                "country": "KR",
-                "map": "What You Do (Fullmix) [Coldblooded]",
-                "beatmap_id": 1682424,
-                "beatmapset_id": 801506,
-                "mods": "EZ",
-                "acc": 99.46,
-                "ended_at": "2024-02-09T19:25:34Z"
-            },
-            {
-                "pp": 511.51,
-                "user": "Loganoss",
-                "user_id": 12033812,
-                "osu_score_id": 4828083379,
-                "country": "US",
-                "map": "Da Nu Nuttah [Extra]",
-                "beatmap_id": 4391591,
-                "beatmapset_id": 2094442,
-                "mods": "EZ",
-                "acc": 99.77,
-                "ended_at": "2025-05-01T22:03:32Z"
-            },
-            {
-                "pp": 510.8,
-                "user": "Shiox",
-                "user_id": 11921197,
-                "country": "DE",
-                "map": "Robot Stop [REDLIGHT (VIP)]",
-                "beatmap_id": 3287767,
-                "beatmapset_id": 1610231,
-                "mods": "EZ",
-                "acc": 99.81,
-                "ended_at": "2025-09-18T13:12:03Z"
-            },
-            {
-                "pp": 508.83,
-                "user": "Siffrin",
-                "user_id": 13609867,
-                "osu_score_id": 7188897881,
-                "country": "US",
-                "map": "The Last Blue Sky [Beautiful Sky]",
-                "beatmap_id": 4772470,
-                "beatmapset_id": 2244893,
-                "mods": "EZ",
-                "acc": 99.22,
-                "ended_at": "2026-07-31T22:30:55Z"
-            },
-            {
-                "pp": 507.25,
-                "user": "Riviclia",
-                "user_id": 1616533,
-                "osu_score_id": 2050265111,
-                "country": "KR",
-                "map": "Night of Knights [TAG4]",
-                "beatmap_id": 58064,
-                "beatmapset_id": 15920,
-                "mods": "EZ",
-                "acc": 99.71,
-                "ended_at": "2016-01-20T06:08:41Z"
-            },
-            {
-                "pp": 506.99,
-                "user": "-GN",
-                "user_id": 895581,
-                "country": "NO",
-                "map": "Exit This Earth's Atomosphere [Evolution]",
-                "beatmap_id": 1114721,
-                "beatmapset_id": 517474,
-                "mods": "EZ",
-                "acc": 99.41,
-                "ended_at": "2019-07-17T19:50:50Z"
-            },
-            {
-                "pp": 504.33,
-                "user": "AshClown",
-                "user_id": 8132473,
-                "osu_score_id": 4682312824,
-                "country": "DO",
-                "map": "ANTIDOTE [HEAL MY BROKEN HEART]",
-                "beatmap_id": 4638742,
-                "beatmapset_id": 2192808,
-                "mods": "EZ",
-                "acc": 100.0,
-                "ended_at": "2024-09-12T02:55:20Z"
-            },
-            {
-                "pp": 501.4,
-                "user": "scarlet",
-                "user_id": 24104394,
-                "osu_score_id": 6173307510,
-                "country": "BR",
-                "map": "Sweets Holic (Cut Ver.) [Lemaire's Ex]",
-                "beatmap_id": 5027876,
-                "beatmapset_id": 2340299,
-                "mods": "EZ",
-                "acc": 99.58,
-                "ended_at": "2026-02-05T22:10:54Z"
-            },
-            {
-                "pp": 500.62,
-                "user": "James-",
-                "user_id": 7417094,
-                "country": "US",
-                "map": "quaver [Crescendo]",
-                "beatmap_id": 915210,
-                "beatmapset_id": 423527,
-                "mods": "EZ",
-                "acc": 99.32,
-                "ended_at": "2026-10-01T19:31:48Z"
-            },
-            {
-                "pp": 499.56,
-                "user": "lamenting alice",
-                "user_id": 16522589,
-                "osu_score_id": 7331793988,
-                "country": "AT",
-                "map": "Kurenaikakei [Repent]",
-                "beatmap_id": 3902023,
-                "beatmapset_id": 1893565,
-                "mods": "EZ",
-                "acc": 99.44,
-                "ended_at": "2026-08-23T17:04:46Z"
-            },
-            {
-                "pp": 495.42,
-                "user": "Emerald Ages",
-                "user_id": 10224047,
-                "osu_score_id": 4169769073,
-                "country": "US",
-                "map": "Oshama Scramble! (IOException Edit) [Keitaro's Expert]",
-                "beatmap_id": 2846620,
-                "beatmapset_id": 1376308,
-                "mods": "EZ",
-                "acc": 99.7,
-                "ended_at": "2025-01-13T07:13:32Z"
             }
         ],
         "FL": [
@@ -1459,6 +1463,19 @@
                 "ended_at": "2019-11-03T19:12:15Z"
             },
             {
+                "pp": 497.17,
+                "user": "Haxwill",
+                "user_id": 8065765,
+                "osu_score_id": 6632235531,
+                "country": "US",
+                "map": "The Words I Never Said [Regret]",
+                "beatmap_id": 3018109,
+                "beatmapset_id": 1470072,
+                "mods": "FL",
+                "acc": 99.46,
+                "ended_at": "2026-05-03T03:48:23Z"
+            },
+            {
                 "pp": 481.42,
                 "user": "Kalanluu",
                 "user_id": 2035254,
@@ -1469,6 +1486,19 @@
                 "mods": "FL",
                 "acc": 99.56,
                 "ended_at": "2021-10-27T18:54:04Z"
+            },
+            {
+                "pp": 456.04,
+                "user": "o3o3o3o3o3o3",
+                "user_id": 16041159,
+                "osu_score_id": 2771428790,
+                "country": "ID",
+                "map": "Valley of the Vale [Dcs' Extra]",
+                "beatmap_id": 4403746,
+                "beatmapset_id": 1913010,
+                "mods": "FL",
+                "acc": 98.38,
+                "ended_at": "2024-05-03T17:08:22Z"
             },
             {
                 "pp": 451.17,
@@ -1482,6 +1512,58 @@
                 "mods": "FL",
                 "acc": 99.32,
                 "ended_at": "2025-03-03T21:19:32Z"
+            },
+            {
+                "pp": 448.1,
+                "user": "Haxwill",
+                "user_id": 8065765,
+                "osu_score_id": 7628368085,
+                "country": "US",
+                "map": "MONTAGEM BATCHI [JOGA ACELERA]",
+                "beatmap_id": 5727768,
+                "beatmapset_id": 2572861,
+                "mods": "FL",
+                "acc": 97.18,
+                "ended_at": "2026-10-04T17:42:58Z"
+            },
+            {
+                "pp": 434.46,
+                "user": "Haxwill",
+                "user_id": 8065765,
+                "osu_score_id": 4145063143,
+                "country": "US",
+                "map": "Already Disappeared [Irreplaceable]",
+                "beatmap_id": 3355394,
+                "beatmapset_id": 1643829,
+                "mods": "FL",
+                "acc": 98.69,
+                "ended_at": "2022-04-28T23:11:31Z"
+            },
+            {
+                "pp": 433.47,
+                "user": "- CatJAM -",
+                "user_id": 14634323,
+                "osu_score_id": 4049183110,
+                "country": "BR",
+                "map": "UNION!! [We are all MILLION!!]",
+                "beatmap_id": 1919312,
+                "beatmapset_id": 919187,
+                "mods": "FL",
+                "acc": 97.98,
+                "ended_at": "2022-02-01T04:58:33Z"
+            },
+            {
+                "pp": 397.17,
+                "user": "Haxwill",
+                "user_id": 8065765,
+                "osu_score_id": 5957615102,
+                "country": "US",
+                "map": "Cycle Hit [Home Run]",
+                "beatmap_id": 1351114,
+                "beatmapset_id": 636839,
+                "mods": "FL",
+                "acc": 98.72,
+                "ended_at": "2025-12-25T21:38:39Z"
             }
         ],
         "EZFL": [
@@ -1522,6 +1604,19 @@
                 "mods": "EZFL",
                 "acc": 99.06,
                 "ended_at": "2026-05-05T16:47:34Z"
+            },
+            {
+                "pp": 311.9,
+                "user": "gilgamesh815",
+                "user_id": 14040810,
+                "osu_score_id": 4130549272,
+                "country": "US",
+                "map": "Mynarco [Withdrawals]",
+                "beatmap_id": 1726994,
+                "beatmapset_id": 824205,
+                "mods": "EZSDFL",
+                "acc": 100.0,
+                "ended_at": "2022-04-15T03:09:55Z"
             }
         ],
         "EZDT": [
@@ -3322,6 +3417,19 @@
                 "ended_at": "2026-12-12T22:21:27Z"
             },
             {
+                "pp": 593.26,
+                "user": "melodyy",
+                "user_id": 23498798,
+                "osu_score_id": 8107976673,
+                "country": "GB",
+                "map": "Toumei Elegy [Ultimate Reverberant Gonkanau]",
+                "beatmap_id": 724015,
+                "beatmapset_id": 219380,
+                "mods": "EZHD",
+                "acc": 99.38,
+                "ended_at": "2026-12-19T08:12:15Z"
+            },
+            {
                 "pp": 592.96,
                 "user": "Toji Fushiguro",
                 "user_id": 10065690,
@@ -3497,6 +3605,19 @@
                 "ended_at": "2023-06-13T15:44:43Z"
             },
             {
+                "pp": 569.13,
+                "user": "Firika",
+                "user_id": 9590557,
+                "osu_score_id": 3523430328,
+                "country": "CN",
+                "map": "Kami no Kotoba [Jounzan's Special]",
+                "beatmap_id": 1714634,
+                "beatmapset_id": 817667,
+                "mods": "EZHD",
+                "acc": 99.52,
+                "ended_at": "2021-03-10T14:57:45Z"
+            },
+            {
                 "pp": 567.07,
                 "user": "mustifafifax",
                 "user_id": 14473721,
@@ -3582,6 +3703,19 @@
                 "mods": "EZHD",
                 "acc": 99.36,
                 "ended_at": "2026-10-14T21:27:44Z"
+            },
+            {
+                "pp": 554.79,
+                "user": "Generation",
+                "user_id": 6104113,
+                "osu_score_id": 6823456578,
+                "country": "KR",
+                "map": "Packet Hero [Ruthless]",
+                "beatmap_id": 880321,
+                "beatmapset_id": 404910,
+                "mods": "EZHD",
+                "acc": 99.56,
+                "ended_at": "2026-06-05T17:13:04Z"
             },
             {
                 "pp": 554.35,
@@ -3706,6 +3840,19 @@
                 "mods": "EZHD",
                 "acc": 99.39,
                 "ended_at": "2018-06-03T17:21:25Z"
+            },
+            {
+                "pp": 548.28,
+                "user": "melodyy",
+                "user_id": 23498798,
+                "osu_score_id": 8067579429,
+                "country": "GB",
+                "map": "Mochio- [Challenge]",
+                "beatmap_id": 3030766,
+                "beatmapset_id": 1473006,
+                "mods": "EZHD",
+                "acc": 97.38,
+                "ended_at": "2026-12-12T19:54:07Z"
             },
             {
                 "pp": 545.83,
@@ -3922,56 +4069,6 @@
                 "mods": "EZHD",
                 "acc": 99.79,
                 "ended_at": "2026-07-10T22:26:32Z"
-            },
-            {
-                "pp": 531.68,
-                "user": "120-cell",
-                "user_id": 12571145,
-                "country": "DE",
-                "map": "KARMANATIONS [Reincarnation]",
-                "beatmap_id": 2665294,
-                "beatmapset_id": 1283387,
-                "mods": "EZHD",
-                "acc": 99.84,
-                "ended_at": "2024-10-09T20:16:20Z"
-            },
-            {
-                "pp": 530.59,
-                "user": "Maxe191",
-                "user_id": 2184751,
-                "osu_score_id": 4993864412,
-                "country": "DE",
-                "map": "Itsuwari NEUROSE [Madness]",
-                "beatmap_id": 803199,
-                "beatmapset_id": 365963,
-                "mods": "EZHD",
-                "acc": 99.82,
-                "ended_at": "2026-03-08T10:56:13Z"
-            },
-            {
-                "pp": 529.81,
-                "user": "Toji Fushiguro",
-                "user_id": 10065690,
-                "osu_score_id": 4939466578,
-                "country": "GB",
-                "map": "Re:End of a Dream [Re:Vival]",
-                "beatmap_id": 1178810,
-                "beatmapset_id": 557039,
-                "mods": "EZHD",
-                "acc": 98.98,
-                "ended_at": "2025-11-16T00:56:53Z"
-            },
-            {
-                "pp": 528.82,
-                "user": "kt09-",
-                "user_id": 14436159,
-                "country": "US",
-                "map": "Pure Furies ~ Vengeance is Mine [Extra Stage]",
-                "beatmap_id": 1672204,
-                "beatmapset_id": 796330,
-                "mods": "EZHD",
-                "acc": 99.57,
-                "ended_at": "2026-07-13T03:41:29Z"
             }
         ],
         "FLDT": [
@@ -3999,6 +4096,58 @@
                 "mods": "DTFL",
                 "acc": 97.94,
                 "ended_at": "2025-01-01T19:16:22Z"
+            },
+            {
+                "pp": 564.69,
+                "user": "Haxwill",
+                "user_id": 8065765,
+                "osu_score_id": 6811964519,
+                "country": "US",
+                "map": "i like the way you kiss me [insane]",
+                "beatmap_id": 4556747,
+                "beatmapset_id": 2160835,
+                "mods": "DTFL",
+                "acc": 99.43,
+                "ended_at": "2026-06-03T18:27:31Z"
+            },
+            {
+                "pp": 513.4,
+                "user": "Generation",
+                "user_id": 6104113,
+                "osu_score_id": 6744401480,
+                "country": "KR",
+                "map": "Caffeine Fighter [Kilimanjaro]",
+                "beatmap_id": 968065,
+                "beatmapset_id": 451250,
+                "mods": "DTFL",
+                "acc": 97.85,
+                "ended_at": "2026-05-23T07:05:44Z"
+            },
+            {
+                "pp": 384.43,
+                "user": "My Angel Somnus",
+                "user_id": 3692187,
+                "osu_score_id": 3555859869,
+                "country": "US",
+                "map": "anesthesia [Garden's Insane]",
+                "beatmap_id": 2417383,
+                "beatmapset_id": 1148598,
+                "mods": "DTFL",
+                "acc": 98.4,
+                "ended_at": "2021-03-25T23:18:21Z"
+            },
+            {
+                "pp": 362.62,
+                "user": "Haxwill",
+                "user_id": 8065765,
+                "osu_score_id": 6073314096,
+                "country": "US",
+                "map": "Guess Who Is Back (TV Size) [Fiery's Extreme]",
+                "beatmap_id": 1911308,
+                "beatmapset_id": 906786,
+                "mods": "DTFL",
+                "acc": 85.75,
+                "ended_at": "2026-01-17T19:20:32Z"
             }
         ],
         "EZHDDT": [
@@ -5223,6 +5372,19 @@
                 "mods": "EZDTFL",
                 "acc": 100.0,
                 "ended_at": "2020-12-05T17:39:36Z"
+            },
+            {
+                "pp": 263.2,
+                "user": "big fart",
+                "user_id": 10194124,
+                "osu_score_id": 4089519533,
+                "country": "US",
+                "map": "Harumachi Clover (Swing Arrangement) [Fiery's Extreme]",
+                "beatmap_id": 1893461,
+                "beatmapset_id": 859783,
+                "mods": "EZNCFL",
+                "acc": 99.33,
+                "ended_at": "2022-03-08T04:49:46Z"
             }
         ]
     },
@@ -5230,7 +5392,7 @@
         "EZ": [
             [
                 "Gambler",
-                29
+                28
             ],
             [
                 "badeu",
@@ -5238,20 +5400,20 @@
             ],
             [
                 "-GN",
-                8
+                7
             ]
         ],
         "FL": [
+            [
+                "Haxwill",
+                4
+            ],
             [
                 "woojungx4",
                 3
             ],
             [
                 "Kalanluu",
-                3
-            ],
-            [
-                "-GN",
                 3
             ]
         ],
@@ -5290,14 +5452,18 @@
             ],
             [
                 "kt09-",
-                10
+                9
             ],
             [
-                "Toji Fushiguro",
+                "AA_Raiden_MK",
                 8
             ]
         ],
         "FLDT": [
+            [
+                "Haxwill",
+                2
+            ],
             [
                 "BlancPur",
                 1
@@ -5324,6 +5490,10 @@
         "EZFLDT": [
             [
                 "-GN",
+                1
+            ],
+            [
+                "big fart",
                 1
             ]
         ]
