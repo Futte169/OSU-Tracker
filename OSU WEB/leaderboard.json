@@ -137,6 +137,19 @@
                 "acc": 98.63
             },
             {
+                "pp": 1786.12,
+                "user": "mrekk",
+                "user_id": 7562902,
+                "osu_score_id": 8183197906,
+                "country": "AU",
+                "map": "Nail Gun [fumo]",
+                "beatmap_id": 5211256,
+                "beatmapset_id": 2402845,
+                "mods": "DT",
+                "acc": 98.65,
+                "ended_at": "2026-12-30T16:08:47Z"
+            },
+            {
                 "pp": 1781.65,
                 "user": "mrekk",
                 "user_id": 7562902,
@@ -777,18 +790,6 @@
                 "beatmapset_id": 2472271,
                 "mods": "HDHRDT",
                 "acc": 98.93
-            },
-            {
-                "pp": 1597.33,
-                "user": "mrekk",
-                "user_id": 7562902,
-                "country": "AU",
-                "map": "Nail Gun [fumo]",
-                "beatmap_id": 5211256,
-                "beatmapset_id": 2402845,
-                "mods": "HDDT",
-                "acc": 98.3,
-                "ended_at": "2026-09-25T17:06:07Z"
             },
             {
                 "pp": 1590.25,
@@ -2046,6 +2047,19 @@
                 "ended_at": "2026-10-23T22:32:57Z"
             },
             {
+                "pp": 1017.9,
+                "user": "aimbotcone",
+                "user_id": 12952320,
+                "osu_score_id": 8181847781,
+                "country": "DE",
+                "map": "Shinbatsu o Tadori Kyoukotsu ni Itaru [Houkai no Koe]",
+                "beatmap_id": 5108089,
+                "beatmapset_id": 2348607,
+                "mods": "",
+                "acc": 99.07,
+                "ended_at": "2026-12-30T12:14:51Z"
+            },
+            {
                 "pp": 1017.41,
                 "user": "willy0214",
                 "user_id": 8660293,
@@ -2301,17 +2315,6 @@
                 "mods": "",
                 "acc": 97.94,
                 "ended_at": "2026-05-23T02:37:27Z"
-            },
-            {
-                "pp": 1006.38,
-                "user": "Ryugia",
-                "user_id": 12378737,
-                "country": "US",
-                "map": "Jashin no Konrei, Gi wa Ai to Shiru. [Zetsubou no Hana]",
-                "beatmap_id": 3970329,
-                "beatmapset_id": 1923289,
-                "mods": "",
-                "acc": 99.58
             }
         ],
         "HD": [
@@ -4704,6 +4707,19 @@
                 "acc": 98.63
             },
             {
+                "pp": 1786.12,
+                "user": "mrekk",
+                "user_id": 7562902,
+                "osu_score_id": 8183197906,
+                "country": "AU",
+                "map": "Nail Gun [fumo]",
+                "beatmap_id": 5211256,
+                "beatmapset_id": 2402845,
+                "mods": "DT",
+                "acc": 98.65,
+                "ended_at": "2026-12-30T16:08:47Z"
+            },
+            {
                 "pp": 1747.42,
                 "user": "Accolibed",
                 "user_id": 9269034,
@@ -5797,18 +5813,6 @@
                 "beatmapset_id": 807850,
                 "mods": "DT",
                 "acc": 97.84
-            },
-            {
-                "pp": 1284.08,
-                "user": "milosz",
-                "user_id": 13108233,
-                "country": "PL",
-                "map": "Humiliation Supreme [Extreme]",
-                "beatmap_id": 5119288,
-                "beatmapset_id": 2364885,
-                "mods": "DT",
-                "acc": 98.41,
-                "ended_at": "2026-04-26T20:06:16Z"
             }
         ],
         "HDHR": [
