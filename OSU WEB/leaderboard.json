@@ -1921,6 +1921,19 @@
                 "ended_at": "2026-05-15T18:42:43Z"
             },
             {
+                "pp": 1032.7,
+                "user": "aimbotcone",
+                "user_id": 12952320,
+                "osu_score_id": 8189540773,
+                "country": "DE",
+                "map": "The Eye Of Eternity [Greater than Gods]",
+                "beatmap_id": 5774158,
+                "beatmapset_id": 2588266,
+                "mods": "",
+                "acc": 98.95,
+                "ended_at": "2026-12-31T14:07:38Z"
+            },
+            {
                 "pp": 1032.56,
                 "user": "NaPiii_",
                 "user_id": 9849451,
@@ -2303,18 +2316,6 @@
                 "mods": "",
                 "acc": 94.59,
                 "ended_at": "2026-02-06T22:06:08Z"
-            },
-            {
-                "pp": 1006.55,
-                "user": "Kenny McCormick",
-                "user_id": 8640970,
-                "country": "PH",
-                "map": "Okurina -Inochi o Aoku Mimamori Nemurina- [Winter & Irisu's Eien no Ai]",
-                "beatmap_id": 3983866,
-                "beatmapset_id": 1922297,
-                "mods": "",
-                "acc": 97.94,
-                "ended_at": "2026-05-23T02:37:27Z"
             }
         ],
         "HD": [
