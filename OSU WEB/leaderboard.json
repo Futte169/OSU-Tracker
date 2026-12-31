@@ -4321,6 +4321,19 @@
                 "ended_at": "2025-07-21T11:51:02Z"
             },
             {
+                "pp": 1052.96,
+                "user": "Kenny McCormick",
+                "user_id": 8640970,
+                "osu_score_id": 8187789528,
+                "country": "PH",
+                "map": "BPM210 no Shanghai Alice ( Instrumental ) [BPM210 GATEKEEPER]",
+                "beatmap_id": 6029649,
+                "beatmapset_id": 2660008,
+                "mods": "HR",
+                "acc": 98.47,
+                "ended_at": "2026-12-31T07:43:18Z"
+            },
+            {
                 "pp": 1051.55,
                 "user": "saiyku",
                 "user_id": 13767572,
@@ -4658,18 +4671,6 @@
                 "mods": "HR",
                 "acc": 98.52,
                 "ended_at": "2026-10-10T22:33:15Z"
-            },
-            {
-                "pp": 1034.61,
-                "user": "saiyku",
-                "user_id": 13767572,
-                "country": "NZ",
-                "map": "Arkadia [For Your Dream]",
-                "beatmap_id": 4026393,
-                "beatmapset_id": 1946135,
-                "mods": "HR",
-                "acc": 99.41,
-                "ended_at": "2025-12-07T00:34:55Z"
             }
         ],
         "DT": [
@@ -10431,6 +10432,19 @@
         ],
         "HDDTHRFL": [
             {
+                "pp": 1011.64,
+                "user": "carvingcore",
+                "user_id": 39137224,
+                "osu_score_id": 8188157923,
+                "country": "NP",
+                "map": "Alive and Unwell (Cut Ver.) [Mommy's Magic Pill]",
+                "beatmap_id": 5145875,
+                "beatmapset_id": 2380556,
+                "mods": "HDHRDTFL",
+                "acc": 93.6,
+                "ended_at": "2026-12-31T09:22:37Z"
+            },
+            {
                 "pp": 930.64,
                 "user": "FGSky",
                 "user_id": 2094566,
@@ -11357,6 +11371,19 @@
                 "beatmapset_id": 600702,
                 "mods": "HDHRNCFL",
                 "acc": 98.97
+            },
+            {
+                "pp": 482.45,
+                "user": "carvingcore",
+                "user_id": 39137224,
+                "osu_score_id": 8188151521,
+                "country": "NP",
+                "map": "Domino (Nightcore & Cut Ver.) [Desire]",
+                "beatmap_id": 5150129,
+                "beatmapset_id": 2382142,
+                "mods": "HDHRDTFL",
+                "acc": 95.09,
+                "ended_at": "2026-12-31T09:20:57Z"
             }
         ],
         "EZ": [
@@ -11744,7 +11771,7 @@
         "HR": [
             [
                 "saiyku",
-                22
+                21
             ],
             [
                 "[Karcher]",

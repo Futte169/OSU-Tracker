@@ -1621,6 +1621,19 @@
         ],
         "EZDT": [
             {
+                "pp": 1107.88,
+                "user": "TTv_UFO",
+                "user_id": 14676719,
+                "osu_score_id": 8180658785,
+                "country": "US",
+                "map": "Sakura no Zenya (Nightcore Mix) [Mutual Promise]",
+                "beatmap_id": 5500905,
+                "beatmapset_id": 2500628,
+                "mods": "EZDT",
+                "acc": 99.12,
+                "ended_at": "2026-12-30T07:19:45Z"
+            },
+            {
                 "pp": 1074.22,
                 "user": "saraune",
                 "user_id": 10354591,
@@ -2571,6 +2584,19 @@
                 "ended_at": "2025-06-16T14:49:33Z"
             },
             {
+                "pp": 838.82,
+                "user": "TTv_UFO",
+                "user_id": 14676719,
+                "osu_score_id": 8180762255,
+                "country": "US",
+                "map": "Shirayuki [Saitei]",
+                "beatmap_id": 1554602,
+                "beatmapset_id": 493305,
+                "mods": "EZDT",
+                "acc": 98.53,
+                "ended_at": "2026-12-30T07:49:34Z"
+            },
+            {
                 "pp": 838.73,
                 "user": "kunevi",
                 "user_id": 9124764,
@@ -2798,30 +2824,6 @@
                 "mods": "EZDT",
                 "acc": 100.0,
                 "ended_at": "2026-10-16T13:13:12Z"
-            },
-            {
-                "pp": 820.41,
-                "user": "saraune",
-                "user_id": 10354591,
-                "country": "PL",
-                "map": "Presenter* (Cut Ver.) [FukA's Extreme]",
-                "beatmap_id": 5423179,
-                "beatmapset_id": 2474192,
-                "mods": "EZDT",
-                "acc": 99.08,
-                "ended_at": "2026-07-11T13:41:44Z"
-            },
-            {
-                "pp": 819.77,
-                "user": "saraune",
-                "user_id": 10354591,
-                "country": "PL",
-                "map": "Bang Bang [Raijodo's Extreme]",
-                "beatmap_id": 4713808,
-                "beatmapset_id": 2205633,
-                "mods": "EZDT",
-                "acc": 93.76,
-                "ended_at": "2025-02-17T21:02:33Z"
             }
         ],
         "EZHD": [
@@ -5351,16 +5353,17 @@
                 "ended_at": "2026-10-17T02:44:36Z"
             },
             {
-                "pp": 664.41,
-                "user": "Ekoro",
-                "user_id": 284905,
-                "country": "FR",
-                "map": "Songs Compilation [Marathon]",
-                "beatmap_id": 4254224,
-                "beatmapset_id": 2039491,
+                "pp": 665.8,
+                "user": "SoundBoomer",
+                "user_id": 1548322,
+                "osu_score_id": 8183583671,
+                "country": "RU",
+                "map": "Killer Song [Suffering]",
+                "beatmap_id": 4376760,
+                "beatmapset_id": 2088537,
                 "mods": "EZHDDT",
-                "acc": 99.77,
-                "ended_at": "2026-01-27T20:58:40Z"
+                "acc": 98.88,
+                "ended_at": "2026-12-30T17:10:18Z"
             }
         ],
         "EZFLDT": [
@@ -5437,11 +5440,11 @@
         "EZDT": [
             [
                 "saraune",
-                47
+                45
             ],
             [
                 "TTv_UFO",
-                35
+                37
             ],
             [
                 "onetabby",
@@ -5486,8 +5489,8 @@
                 9
             ],
             [
-                "TheMagicAnimals",
-                6
+                "SoundBoomer",
+                7
             ]
         ],
         "EZFLDT": [
