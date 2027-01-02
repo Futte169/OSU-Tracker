@@ -6479,6 +6479,19 @@
                 "ended_at": "2026-08-26T06:30:53Z"
             },
             {
+                "pp": 1038.27,
+                "user": "imissher",
+                "user_id": 11596326,
+                "osu_score_id": 8200458697,
+                "country": "JP",
+                "map": "BPM210 no Shanghai Alice ( Instrumental ) [BPM210 GATEKEEPER]",
+                "beatmap_id": 6029649,
+                "beatmapset_id": 2660008,
+                "mods": "HDHR",
+                "acc": 98.38,
+                "ended_at": "2027-01-02T06:47:56Z"
+            },
+            {
                 "pp": 1038.14,
                 "user": "Umbre",
                 "user_id": 2766034,
@@ -6983,17 +6996,6 @@
                 "mods": "HDHR",
                 "acc": 99.39,
                 "ended_at": "2025-04-20T10:03:13Z"
-            },
-            {
-                "pp": 988.1,
-                "user": "MALISZEWSKI",
-                "user_id": 12408961,
-                "country": "PL",
-                "map": "Prismatix [Angelic Beauty]",
-                "beatmap_id": 4898892,
-                "beatmapset_id": 2294086,
-                "mods": "HDHR",
-                "acc": 99.86
             }
         ],
         "HDDT": [
